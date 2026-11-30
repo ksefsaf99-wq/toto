@@ -325,7 +325,7 @@ h4{font-size:14px;color:var(--mute);margin:20px 4px 8px;font-weight:var(--fw-b)}
 .tico{width:64px;height:64px;border-radius:var(--r);background:var(--hvSoft);display:grid;place-items:center;margin-bottom:12px}
 .tico svg{width:36px;height:36px;stroke:var(--hvTxt);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* message du bas, avec « Annuler » */
-.toast{position:fixed;left:50%;bottom:calc(104px + var(--safe));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;min-height:52px;border-radius:var(--r-md);font-weight:var(--fw-b);opacity:0;transition:.2s;z-index:45;pointer-events:none;width:max-content;max-width:92vw;text-align:center;display:flex;align-items:center;gap:12px;box-shadow:var(--sh-pop)}
+.toast{position:fixed;left:50%;bottom:calc(104px + var(--safe));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;min-height:52px;border-radius:var(--r-md);font-weight:var(--fw-b);opacity:0;transition:.2s;z-index:30;pointer-events:none;width:max-content;max-width:92vw;text-align:center;display:flex;align-items:center;gap:12px;box-shadow:var(--sh-pop)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.on.act{pointer-events:auto}
 .toast button{flex:none;min-height:48px;padding:0 16px;border-radius:var(--r-sm);background:var(--hv);color:var(--hvInk);font-weight:var(--fw-x)}
@@ -912,6 +912,9 @@ function rangeTxt(ids){
 let undoRaw=null;
 function toast(t,before){const e=$('#toast');$('#toastT').textContent=t;undoRaw=before||null;$('#toastU').hidden=!undoRaw;
   e.classList.toggle('act',!!undoRaw);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove('on','act');undoRaw=null},undoRaw?7000:2600)}
+/* le message du bas disparaît dès qu'on passe à autre chose (changer d'onglet, ouvrir un panneau ou une aide) : il ne reste jamais posé
+   sur l'écran suivant. « Annuler » est donc proposé pendant 7 secondes ou jusqu'à l'action suivante. */
+function toastOff(){const e=$('#toast');clearTimeout(e._t);e.classList.remove('on','act');undoRaw=null}
 
 /* ---------- journées ---------- */
 function days(only){
@@ -1226,7 +1229,7 @@ function vStockEau(I,E){
 /* ---------- panneaux ---------- */
 let draft={},isOpen=false,pendingReload=false;
 const XBTN=`<button class="x" data-act="close" aria-label="Fermer">✕</button>`;
-function open(html){const fresh=!isOpen||$('#sc').dataset.kind!==draft.kind;
+function open(html){const fresh=!isOpen||$('#sc').dataset.kind!==draft.kind;if(!isOpen)toastOff();
   if(fresh){$('#sc').innerHTML=XBTN+html;$('#sc').dataset.kind=draft.kind;$('#sheet').scrollTop=0}else paint($('#sc'),XBTN+html);
   isOpen=true;$('#sheet').classList.add('on');$('#scrim').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');document.body.classList.add('lock')}
 function close(){isOpen=false;const a=document.activeElement;if(a&&$('#sheet').contains(a))a.blur();
@@ -1375,7 +1378,7 @@ function drawSet(){const d=draft,e=ec(d),dT=densTheo(d);open(`<h2>Réglages du c
   <div class="fld"><div class="lbl"><span>Nettoyage de la machine</span><span class="unit">litres / jour</span></div>${stepper('eauNet',d.eauNet,25,0)}</div>
   <div class="fld"><div class="lbl"><span>Mise en eau des flexibles</span><span class="unit">litres / jour</span></div>${stepper('eauManche',d.eauManche,5,0)}</div>
   <div class="fld"><div class="lbl"><span>Divers (lavage, outils…)</span><span class="unit">litres / jour</span></div>${stepper('eauDivers',d.eauDivers,10,0)}</div>
-  <div class="res"><div><small>Forfait d’eau par jour d’injection</small><b class="num">${nf(forfait(d),0)} L</b></div><div style="text-align:right"><small>+ gâchage</small><b class="num" style="font-size:22px">${nfx(d.eauSac)} L / sac</b></div></div>
+  <div class="res"><div><small>Forfait d’eau par jour d’injection</small><b class="num">${nf(forfait(d),0)} L</b></div><div style="text-align:right;flex:none"><small>+ gâchage</small><b class="num" style="font-size:20px;white-space:nowrap">${nfx(d.eauSac)} L / sac</b></div></div>
   <div class="fld"><div class="lbl"><span>Capacité de la cuve (facultatif)</span><span class="unit">litres · 0 = non renseignée</span></div>${stepper('cuve',d.cuve,100,0)}</div>
   <div class="fld"><div class="lbl"><span>Délai pour faire remplir la cuve</span><span class="unit">jours ouvrés</span></div>${stepper('eauDelai',d.eauDelai,1,0)}</div>
   <div class="actions"><button class="btn hv" data-act="saveSet">Enregistrer</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
@@ -1484,7 +1487,7 @@ function sheetReady(){draft={kind:'ready'};open(`<h2>Fichier prêt</h2><p class=
 
 /* ---------- aide « ? » et prise en main ---------- */
 let popOpen=false,tutoI=-1;
-function popShow(html){$('#popc').innerHTML=html;$('#pop').classList.add('on');popOpen=true;document.body.classList.add('lock');$('#popc').scrollTop=0}
+function popShow(html){toastOff();$('#popc').innerHTML=html;$('#pop').classList.add('on');popOpen=true;document.body.classList.add('lock');$('#popc').scrollTop=0}
 function popHide(){$('#pop').classList.remove('on');popOpen=false;if(!isOpen)document.body.classList.remove('lock');
   if(tutoI>=0){tutoI=-1;if(!R.tuto){R.tuto=true;save()}}
   if(pendingReload&&!isOpen)location.reload()}
@@ -1723,9 +1726,9 @@ $('#view').addEventListener('change',e=>{const t=e.target,v=t.value.trim();if(!S
     if(c.dens==null&&c.marsh==null)delete S.ctrl[selDay];S.maj=today();save();render()}
 });
 $('#pdfTop').onclick=()=>exportAsk('pdf');
-$('#chBtn').onclick=()=>{tab='plus';sub='chantiers';render();scrollTo(0,0)};
+$('#chBtn').onclick=()=>{toastOff();tab='plus';sub='chantiers';render();scrollTo(0,0)};
 $('#fab').onclick=()=>tab==='ep'?sheetS():sheetAddF();
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input'))ae.blur();tab=b.dataset.tab;sub=null;render();scrollTo(0,0)};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input'))ae.blur();toastOff();tab=b.dataset.tab;sub=null;render();scrollTo(0,0)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!isOpen&&!popOpen)render()});   // retour dans l'app le lendemain : dates et échéances à jour
 applyTheme();render();
 if(S&&!R.tuto)openTuto();     // proposée une fois (après la mise à jour 3.0 ou après la création du premier chantier) ; « Passer » la ferme

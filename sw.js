@@ -1,11 +1,11 @@
 /* Toto - service worker (hors ligne + mises à jour)
-   IMPORTANT : à chaque nouvelle version de l'app, changer le nom du cache ci-dessous (toto-v4, toto-v5...).
+   IMPORTANT : à chaque nouvelle version de l'app, changer le nom du cache ci-dessous (toto-v5, toto-v6...).
    Ce changement d'un octet suffit pour que les téléphones déjà installés détectent la mise à jour.
    - index.html et manifest : RÉSEAU D'ABORD (la dernière version arrive dès qu'il y a du réseau),
      repli sur le cache si pas de réseau ou réseau trop lent (3,5 s).
    - icônes : CACHE D'ABORD (elles ne changent pas).
    - skipWaiting + clients.claim : la nouvelle version prend la main tout de suite. */
-const CACHE = 'toto-v4';
+const CACHE = 'toto-v5';
 const PAGE = 'index.html';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const TIMEOUT = 3500;
