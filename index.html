@@ -14,29 +14,74 @@
 <meta name="apple-mobile-web-app-title" content="Toto">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
+/* =====================================================================================
+   THÈME DE TOTO — BLOC UNIQUE
+   Tout l'aspect visuel (couleurs, rayons, ombres, polices) est défini ICI et nulle part ailleurs.
+   Pour appliquer un nouveau design : modifier seulement ce bloc (clair, puis les deux copies sombres).
+   Le reste de la feuille de style n'utilise que ces variables.
+   Hors CSS, 3 valeurs sont à aligner à la main : <meta name="theme-color"> (ci-dessus),
+   theme_color / background_color de manifest.json, et l'objet PDFT (couleurs du rapport PDF) dans le script.
+
+   COULEURS
+     --bg        fond de l'application                    --card     fond des fiches, champs et barre d'onglets
+     --soft      fond des boutons secondaires, puces      --line     bordures, séparateurs, poignées
+     --ink       texte principal + boutons « sombres »    --mute     texte secondaire
+     --hv        orange haute visibilité (action n° 1)    --hvInk    texte posé sur --hv
+     --hvTxt     texte orange posé sur --bg / --card      --hvSoft   fond orange très clair
+     --hvDeep    2e ton des hachures orange (silo bas)
+     --ok --warn --bad          texte / liseré : conforme, attention, alerte
+     --okBg --warnBg --badBg    fonds assortis
+     --blk       panneaux noirs (synthèse, résultats)     --blkInk   texte sur --blk
+     --blkMute   texte secondaire sur --blk               --blkLine  fond de barre de progression sur --blk
+     --stripe    2e ton des hachures d'étiquette d'éprouvettes
+     --sac1 --sac2   remplissage du silo à sacs           --eau1 --eau2   remplissage de la cuve d'eau
+     --scrim     voile derrière les panneaux et les aides
+   RAYONS
+     --r-xl  panneau du bas, fenêtre d'aide     --r      fiches et blocs        --r-btn  gros boutons
+     --r-md  puces, champs, petits boutons      --r-sm   étiquettes, mini-pastilles
+     --r-xs  jauges, barres                     --r-pill pastilles et boutons ronds
+   OMBRES
+     --sh-card  fiches     --sh-fab  bouton flottant     --sh-pop  fenêtre d'aide, message du bas
+   POLICES
+     --font  famille      --fs  taille de base      --lh  interligne
+     --fw-n  normal (600)   --fw-m  moyen (700)   --fw-b  gras (800)   --fw-x  titres et chiffres (900)
+     --ls-num  approche des chiffres
+   DIVERS
+     --safe  marge basse iPhone (ne pas modifier)
+   COMPAT : pas de light-dark() ni color-mix() (absents avant iOS 17.5 / 16.2) : variables simples.
+   ===================================================================================== */
+:root{color-scheme:light;
+  --bg:#f2f1ee;--card:#fff;--soft:#e7e5df;--line:#d3d1ca;--ink:#111;--mute:#55544f;
+  --hv:#ff5a1f;--hvInk:#111;--hvTxt:#b83a08;--hvSoft:#ffd9c9;--hvDeep:#d9481a;
+  --ok:#17692f;--warn:#9a4a06;--bad:#b91c12;--okBg:#d9eedf;--warnBg:#fbe6c8;--badBg:#fbdcd8;
+  --blk:#111;--blkInk:#fff;--blkMute:#cfcdc7;--blkLine:#3a3a3a;--stripe:#111;
+  --sac1:#9b968c;--sac2:#8b867c;--eau1:#3d8fe0;--eau2:#2f7bc8;
+  --scrim:rgba(0,0,0,.5);
+  --r-xl:24px;--r:18px;--r-btn:16px;--r-md:14px;--r-sm:10px;--r-xs:5px;--r-pill:99px;
+  --sh-card:0 1px 0 var(--line);--sh-fab:0 8px 24px rgba(0,0,0,.28);--sh-pop:0 12px 40px rgba(0,0,0,.35);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs:17px;--lh:1.4;
+  --fw-n:600;--fw-m:700;--fw-b:800;--fw-x:900;--ls-num:-.01em;
+  --safe:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --bg:#121212;--card:#1d1d1d;--soft:#2a2a2a;--line:#3a3a3a;--ink:#f3f2ef;--mute:#b3b1ab;
+  --hvTxt:#ff9166;--hvSoft:#4a2416;
+  --ok:#5fd08a;--warn:#f7b13c;--bad:#ff8479;--okBg:#173323;--warnBg:#3d2c0e;--badBg:#431a16;
+  --blk:#000}}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#121212;--card:#1d1d1d;--soft:#2a2a2a;--line:#3a3a3a;--ink:#f3f2ef;--mute:#b3b1ab;
+  --hvTxt:#ff9166;--hvSoft:#4a2416;
+  --ok:#5fd08a;--warn:#f7b13c;--bad:#ff8479;--okBg:#173323;--warnBg:#3d2c0e;--badBg:#431a16;
+  --blk:#000}
+/* ============================ FIN DU BLOC DE THÈME ============================ */
+
 /* VOICE: outil de chantier robuste, lisible en plein soleil, en cordes, avec des gants.
    IDEA: le carnet de forage + étiquette de chantier : chaque trou = une fiche, gros chiffres.
-   COLOUR/TYPE: blanc béton, noir, orange haute visibilité (texte noir sur orange pour le contraste).
-   LAYOUT: barre d'onglets en bas (pouce), fiches pleine largeur, panneaux qui montent du bas.
-   COMPAT: pas de light-dark() ni color-mix() (absents avant iOS 17.5 / 16.2) : variables simples. */
-:root{color-scheme:light;
-  --bg:#f2f1ee;--card:#fff;--ink:#111;--mute:#55544f;--line:#d3d1ca;--soft:#e7e5df;
-  --hv:#ff5a1f;--hvInk:#111;--hvTxt:#b83a08;--hvSoft:#ffd9c9;
-  --ok:#17692f;--warn:#9a4a06;--bad:#b91c12;--okBg:#d9eedf;--warnBg:#fbe6c8;--badBg:#fbdcd8;
-  --blk:#111;--r:18px;--safe:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
-  --bg:#121212;--card:#1d1d1d;--ink:#f3f2ef;--mute:#b3b1ab;--line:#3a3a3a;--soft:#2a2a2a;
-  --hvTxt:#ff9166;--hvSoft:#4a2416;
-  --ok:#5fd08a;--warn:#f7b13c;--bad:#ff8479;--okBg:#173323;--warnBg:#3d2c0e;--badBg:#431a16;--blk:#000}}
-:root[data-theme=dark]{color-scheme:dark;
-  --bg:#121212;--card:#1d1d1d;--ink:#f3f2ef;--mute:#b3b1ab;--line:#3a3a3a;--soft:#2a2a2a;
-  --hvTxt:#ff9166;--hvSoft:#4a2416;
-  --ok:#5fd08a;--warn:#f7b13c;--bad:#ff8479;--okBg:#173323;--warnBg:#3d2c0e;--badBg:#431a16;--blk:#000}
+   LAYOUT: barre d'onglets en bas (pouce), fiches pleine largeur, panneaux qui montent du bas. */
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--ink);max-width:100%}
 html{overflow-x:hidden;overflow-x:clip}
-body{font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(96px + var(--safe))}
+body{font:var(--fs)/var(--lh) var(--font);overflow-x:clip;padding-bottom:calc(96px + var(--safe))}
 body.hasfab{padding-bottom:calc(176px + var(--safe))}
 body.lock{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -44,31 +89,47 @@ button,label.btn,summary{cursor:pointer;touch-action:manipulation;-webkit-user-s
 button{border:0;background:none}
 button:disabled{opacity:.4}
 :focus-visible{outline:3px solid var(--hv);outline-offset:2px}
-.num{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 18px 10px;display:flex;align-items:center;gap:12px}
-.top h1{font-size:28px;line-height:1.05;margin:0;font-weight:900;flex:1}
-.top small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pdfb{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:900;font-size:16px}
+.num{font-weight:var(--fw-b);font-variant-numeric:tabular-nums;letter-spacing:var(--ls-num)}
+/* en-tête : nom du chantier (un appui = changer de chantier) + titre de l'onglet + PDF */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px;display:flex;align-items:flex-end;gap:10px}
+.tl{flex:1}
+.chb{display:flex;align-items:center;gap:6px;max-width:100%;min-height:44px;padding:0 12px 0 14px;border-radius:var(--r-pill);background:var(--soft);font-size:15px;font-weight:var(--fw-b);margin-bottom:6px}
+.chb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chb svg{flex:none}
+.top h1{font-size:28px;line-height:1.05;margin:0 0 0 4px;font-weight:var(--fw-x)}
+.pdfb{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 16px;border-radius:var(--r-md);background:var(--ink);color:var(--bg);font-weight:var(--fw-x);font-size:16px}
+body.nochantier .chb,body.nochantier .pdfb,body.nochantier nav{display:none}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px}
-.demo{font-size:14px;color:var(--mute);margin:2px 4px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600}
-.demo button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:800}
 /* bandeau de synthèse */
-.sum{background:var(--blk);color:#fff;border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sum{background:var(--blk);color:var(--blkInk);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .sum b{display:block;font-size:26px;line-height:1}
-.sum span{font-size:13px;color:#cfcdc7}
-.bar{grid-column:1/-1;height:10px;border-radius:6px;background:#3a3a3a;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--hv);border-radius:6px}
+.sum span{font-size:13px;color:var(--blkMute)}
+.bar{grid-column:1/-1;height:10px;border-radius:var(--r-xs);background:var(--blkLine);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hv);border-radius:var(--r-xs)}
+/* barre de filtre */
+.fbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.fbar button{min-height:56px;border-radius:var(--r-md);background:var(--card);box-shadow:var(--sh-card);font-weight:var(--fw-b);font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 10px;line-height:1.15}
+.fbar button small{display:block;font-size:12px;color:var(--mute);font-weight:var(--fw-m)}
+.fbar button[aria-pressed=true]{background:var(--hv);color:var(--hvInk)}
+.fbar svg{flex:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fon{background:var(--hvSoft);border:3px solid var(--hv);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.fon b{display:block;font-size:18px;font-weight:var(--fw-x)}
+.fon p{margin:2px 0 10px;font-size:15px;font-weight:var(--fw-m);overflow-wrap:anywhere}
+.fon div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fon button{min-height:50px;border-radius:var(--r-md);background:var(--card);font-weight:var(--fw-b);font-size:15px}
+.fon button.rz{background:var(--ink);color:var(--bg)}
+.fon.off{background:var(--soft);border-color:var(--line)}
 /* fiches forage */
 .list{display:grid;gap:10px}
-.f{width:100%;text-align:left;background:var(--card);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:2px solid transparent;box-shadow:0 1px 0 var(--line);min-height:72px}
-.f:active{transform:scale(.99)}
+.f{width:100%;text-align:left;background:var(--card);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:2px solid transparent;box-shadow:var(--sh-card);min-height:72px}
+.f:active,.cc:active,.rowb:active{transform:scale(.99)}
 .f .id{grid-column:1;grid-row:1/3;font-size:30px;line-height:1;min-width:2.6em;overflow-wrap:anywhere}
 .f .spec,.f .vol{grid-column:2}
-.f .spec{font-size:15px;color:var(--mute);font-weight:600;overflow-wrap:anywhere}
+.f .spec{font-size:15px;color:var(--mute);font-weight:var(--fw-n);overflow-wrap:anywhere}
 .f .vol{font-size:15px}
 .f .vol b{font-size:19px}
 .f .st{grid-column:3;grid-row:1/3;text-align:right;align-self:center}
-.pill{display:inline-block;padding:7px 12px;border-radius:99px;font-size:14px;font-weight:800;white-space:nowrap}
+.pill{display:inline-block;padding:7px 12px;border-radius:var(--r-pill);font-size:14px;font-weight:var(--fw-b);white-space:nowrap;font-style:normal}
 .p-todo{background:var(--soft);color:var(--ink)}
 .p-ok{background:var(--okBg);color:var(--ok)}
 .p-warn{background:var(--warnBg);color:var(--warn)}
@@ -76,134 +137,200 @@ button:disabled{opacity:.4}
 .f.done{border-left:8px solid var(--ok)}
 .f.over{border-left:8px solid var(--warn)}
 .f.under{border-left:8px solid var(--bad)}
-.gauge{grid-column:2/4;height:8px;background:var(--soft);border-radius:5px;position:relative;overflow:hidden;margin-top:4px}
-.gauge i{position:absolute;top:0;bottom:0;left:0;background:var(--ok);border-radius:5px}
+.gauge{grid-column:2/4;height:8px;background:var(--soft);border-radius:var(--r-xs);position:relative;overflow:hidden;margin-top:4px}
+.gauge i{position:absolute;top:0;bottom:0;left:0;background:var(--ok);border-radius:var(--r-xs)}
 .gauge.w i{background:var(--warn)}.gauge.b i{background:var(--bad)}
 .gauge::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--ink);opacity:.55}
-.tagep{display:inline-block;font-size:13px;font-weight:800;color:var(--hvTxt);white-space:nowrap}
-.zone{font-size:14px;font-weight:800;color:var(--mute);margin:18px 4px 8px}
+.tagep{display:inline-block;font-size:13px;font-weight:var(--fw-b);color:var(--hvTxt);white-space:nowrap}
+.zone{font-size:14px;font-weight:var(--fw-b);color:var(--mute);margin:18px 4px 8px;display:flex;justify-content:space-between;gap:8px}
 /* boutons */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:16px;padding:6px 20px;font-weight:800;font-size:18px;width:100%;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:var(--r-btn);padding:6px 20px;font-weight:var(--fw-b);font-size:18px;width:100%;text-align:center}
 .btn.hv{background:var(--hv);color:var(--hvInk)}
 .btn.dark{background:var(--ink);color:var(--bg)}
 .btn.ghost{background:var(--soft)}
 .btn.sm{min-height:50px;font-size:16px}
 .btn.danger{background:transparent;color:var(--bad);min-height:52px;font-size:16px}
-.fab{position:fixed;right:16px;bottom:calc(92px + var(--safe));z-index:6;height:64px;border-radius:32px;padding:0 24px 0 18px;background:var(--hv);color:var(--hvInk);font-weight:900;font-size:18px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.btn.danger[data-c]{background:var(--badBg)}
+.fab{position:fixed;right:16px;bottom:calc(92px + var(--safe));z-index:6;height:64px;border-radius:var(--r-pill);padding:0 24px 0 18px;background:var(--hv);color:var(--hvInk);font-weight:var(--fw-x);font-size:18px;display:flex;align-items:center;gap:8px;box-shadow:var(--sh-fab)}
+/* aide « ? » : petit rond discret, zone d'appui élargie à 44 px */
+.q{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:var(--r-pill);border:2px solid currentColor;font-size:14px;font-weight:var(--fw-x);line-height:1;opacity:.6;vertical-align:middle;margin:0 2px;padding:0;flex:none}
+.q::after{content:"";position:absolute;top:-10px;right:-10px;bottom:-10px;left:-10px}
 /* onglets bas */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:var(--safe)}
-nav button{position:relative;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe)}
+nav button{position:relative;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:var(--fw-m);color:var(--mute)}
 nav svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=true]{color:var(--ink)}
 nav button[aria-current=true] svg{stroke:var(--hv)}
-nav .dot{position:absolute;top:8px;left:calc(50% + 8px);min-width:22px;height:22px;border-radius:11px;background:var(--bad);color:var(--card);font-size:13px;font-weight:900;line-height:22px;text-align:center;padding:0 5px}
+nav .dot{position:absolute;top:8px;left:calc(50% + 8px);min-width:22px;height:22px;border-radius:var(--r-pill);background:var(--bad);color:var(--card);font-size:13px;font-weight:var(--fw-x);line-height:22px;text-align:center;padding:0 5px}
 /* panneau du bas */
-.scrim{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--scrim);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:24px 24px 0 0;max-height:94vh;max-height:94dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(105%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s;padding:10px 16px calc(20px + var(--safe));max-width:640px;margin:0 auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:94vh;max-height:94dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(105%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s;padding:10px 16px calc(20px + var(--safe));max-width:640px;margin:0 auto}
 .sheet.on{transform:none;visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.grab{width:48px;height:6px;border-radius:3px;background:var(--line);margin:4px auto 10px}
-.x{float:right;width:52px;height:52px;border-radius:26px;background:var(--soft);font-size:22px;font-weight:900;margin:-4px -4px 6px 10px}
-.sheet h2{font-size:30px;line-height:1.05;margin:4px 0 2px;font-weight:900;overflow-wrap:anywhere}
-.sheet .sub{color:var(--mute);font-size:15px;margin:0 0 14px;font-weight:600;clear:both}
+.grab{width:48px;height:6px;border-radius:var(--r-xs);background:var(--line);margin:4px auto 10px}
+.x{float:right;width:52px;height:52px;border-radius:var(--r-pill);background:var(--soft);font-size:22px;font-weight:var(--fw-x);margin:-4px -4px 6px 10px}
+.sheet h2{font-size:30px;line-height:1.05;margin:4px 0 2px;font-weight:var(--fw-x);overflow-wrap:anywhere}
+.sheet .sub{color:var(--mute);font-size:15px;margin:0 0 14px;font-weight:var(--fw-n);clear:both}
 .fld{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:10px}
-.lbl{font-size:14px;font-weight:800;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lbl{font-size:14px;font-weight:var(--fw-b);color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:52px;min-width:64px;padding:0 14px;border-radius:14px;background:var(--soft);font-weight:800;font-size:18px}
+.chip{min-height:52px;min-width:64px;padding:0 14px;border-radius:var(--r-md);background:var(--soft);font-weight:var(--fw-b);font-size:18px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chip.sm{min-height:48px;min-width:56px;font-size:16px}
 .chip.tog{width:100%;text-align:left;display:flex;align-items:center;gap:12px;min-height:60px;font-size:17px}
-.chip.tog i{flex:none;width:30px;height:30px;border-radius:9px;border:3px solid currentColor;font-style:normal;display:grid;place-items:center;font-size:20px;line-height:1}
+.chip.tog i{flex:none;width:30px;height:30px;border-radius:var(--r-sm);border:3px solid currentColor;font-style:normal;display:grid;place-items:center;font-size:20px;line-height:1}
 input.chipin{width:92px;min-height:52px;text-align:center;padding:0 6px;font-size:18px}
-input.chipin.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input.chipin.on,input.chiptx.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input.chiptx{flex:1 1 130px;width:auto;min-height:48px;font-size:16px}
+.addp{margin-top:10px;background:var(--hvSoft)!important}
 .step{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;align-items:center}
-.step button{height:64px;border-radius:16px;background:var(--soft);font-size:32px;font-weight:700}
-.step input{height:64px;min-height:0;text-align:center;border:0;border-radius:16px;background:transparent;font-size:34px;width:100%;padding:0}
-.unit{font-size:16px;color:var(--mute);font-weight:700}
+.step button{height:64px;border-radius:var(--r-btn);background:var(--soft);font-size:32px;font-weight:var(--fw-m)}
+.step input{height:64px;min-height:0;text-align:center;border:0;border-radius:var(--r-btn);background:transparent;font-size:34px;width:100%;padding:0}
+.unit{font-size:16px;color:var(--mute);font-weight:var(--fw-m)}
 .big{display:flex;align-items:baseline;justify-content:center;gap:6px}
 .big input{font-size:64px;line-height:1;width:4.6ch;min-height:0;text-align:center;border:0;border-radius:0;background:transparent;border-bottom:3px solid var(--line);padding:0}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.quick button{min-height:56px;border-radius:14px;background:var(--soft);font-weight:800;font-size:17px}
+.quick button{min-height:56px;border-radius:var(--r-md);background:var(--soft);font-weight:var(--fw-b);font-size:17px}
 .quick .wide{grid-column:span 2;background:var(--hvSoft)}
-.res{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blk);color:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:10px;clear:both}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blk);color:var(--blkInk);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;clear:both}
 .res b{font-size:34px;line-height:1}
-.res small{display:block;color:#cfcdc7;font-size:13px;font-weight:600}
-.cmp{margin-top:12px;display:grid;gap:6px;font-size:15px;font-weight:700}
+.res small{display:block;color:var(--blkMute);font-size:13px;font-weight:var(--fw-n)}
+.cmp{margin-top:12px;display:grid;gap:6px;font-size:15px;font-weight:var(--fw-m)}
 .cmp .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-input[type=date],input[type=text],.inp{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:18px;font-weight:700;-webkit-appearance:none;appearance:none;margin:0}
+input[type=date],input[type=text],.inp{display:block;width:100%;min-height:56px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:18px;font-weight:var(--fw-m);-webkit-appearance:none;appearance:none;margin:0}
 /* iOS : le champ date déborde et se centre tout seul sans ces règles */
 input[type=date]{text-align:left;line-height:52px;max-width:100%}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.mi{display:block}.mi>span{display:block;font-size:13px;font-weight:800;color:var(--mute);margin-bottom:4px}
+.mi{display:block}.mi>span{display:block;font-size:13px;font-weight:var(--fw-b);color:var(--mute);margin-bottom:4px}
 .actions{display:grid;gap:10px;margin-top:14px}
-details summary{font-weight:800;color:var(--mute);padding:14px 4px;min-height:48px}
+details summary{font-weight:var(--fw-b);color:var(--mute);padding:14px 4px;min-height:48px}
 .formula{font-size:13px;color:var(--mute);margin:8px 0 0}
-.note{font-size:14px;font-weight:700;margin:8px 0 0}
+.note{font-size:14px;font-weight:var(--fw-m);margin:8px 0 0}
 .note.bad{color:var(--bad)}.note.warn{color:var(--warn)}.note.ok{color:var(--ok)}
 /* journée */
 .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px}
-.days button{flex:none;scroll-snap-align:start;min-width:74px;min-height:72px;border-radius:16px;background:var(--card);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.days button small{font-size:12px;color:var(--mute);font-weight:700}
+.days button{flex:none;scroll-snap-align:start;min-width:74px;min-height:72px;border-radius:var(--r-btn);background:var(--card);font-weight:var(--fw-b);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.days button small{font-size:12px;color:var(--mute);font-weight:var(--fw-m)}
 .days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .days button[aria-pressed=true] small{color:inherit;opacity:.75}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .kpi{background:var(--card);border-radius:var(--r);padding:16px}
 .kpi b{display:block;font-size:34px;line-height:1}
-.kpi span{font-size:14px;color:var(--mute);font-weight:700}
+.kpi span{font-size:14px;color:var(--mute);font-weight:var(--fw-m)}
 .kpi.hvk{background:var(--hv);color:var(--hvInk)}.kpi.hvk span{color:var(--hvInk)}
 .mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.mini span{background:var(--soft);border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px}
-.empty{text-align:center;color:var(--mute);padding:40px 20px;font-weight:600}
+.mini span{background:var(--soft);border-radius:var(--r-sm);padding:6px 10px;font-weight:var(--fw-b);font-size:15px}
+.empty{text-align:center;color:var(--mute);padding:40px 20px;font-weight:var(--fw-n)}
+.empty .hd{font-size:20px;color:var(--ink);font-weight:var(--fw-b)}
 /* éprouvettes : étiquettes */
 .lab{background:var(--card);border-radius:var(--r);padding:0;overflow:hidden;margin-bottom:10px;display:grid;grid-template-columns:12px minmax(0,1fr)}
-.lab::before{content:"";background:repeating-linear-gradient(135deg,var(--hv) 0 8px,#111 8px 16px)}
+.lab::before{content:"";background:repeating-linear-gradient(135deg,var(--hv) 0 8px,var(--stripe) 8px 16px)}
 .lab .in{padding:14px 16px}
-.lab h3{margin:0;font-size:22px;font-weight:900}
-.lab .meta{color:var(--mute);font-weight:700;font-size:14px;margin:2px 0 8px;overflow-wrap:anywhere}
+.lab h3{margin:0;font-size:22px;font-weight:var(--fw-x)}
+.lab .meta{color:var(--mute);font-weight:var(--fw-m);font-size:14px;margin:2px 0 8px;overflow-wrap:anywhere}
 .eps{display:flex;flex-wrap:wrap;gap:6px}
-.eps span{border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px}
-.for{font-weight:800;font-size:15px;margin-top:8px;overflow-wrap:anywhere}
+.eps span{border:2px dashed var(--line);border-radius:var(--r-sm);padding:6px 10px;font-weight:var(--fw-b);font-size:15px}
+.for{font-weight:var(--fw-b);font-size:15px;margin-top:8px;overflow-wrap:anywhere}
 .ech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
-.ech button{min-height:60px;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;line-height:1.2;text-align:left}
-.ech button small{display:block;font-size:13px;font-weight:700;opacity:.9}
-/* stock */
+.ech button{min-height:60px;border-radius:var(--r-md);padding:6px 10px;font-weight:var(--fw-b);font-size:15px;line-height:1.2;text-align:left}
+.ech button small{display:block;font-size:13px;font-weight:var(--fw-m);opacity:.9}
+/* stock : sacs et eau */
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;background:var(--soft);border-radius:var(--r-btn);padding:6px;margin-bottom:10px}
+.seg button{min-height:52px;border-radius:var(--r-md);font-weight:var(--fw-b);font-size:17px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tank{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:10px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;align-items:center}
-.silo{height:150px;border-radius:14px;border:3px solid var(--ink);position:relative;overflow:hidden;background:var(--soft)}
-.silo i{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,#9b968c 0 18px,#8b867c 18px 20px)}
-.silo.low i{background:repeating-linear-gradient(0deg,var(--hv) 0 18px,#d9481a 18px 20px)}
+.silo{height:150px;border-radius:var(--r-md);border:3px solid var(--ink);position:relative;overflow:hidden;background:var(--soft)}
+.silo i{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,var(--sac1) 0 18px,var(--sac2) 18px 20px)}
+.silo.low i{background:repeating-linear-gradient(0deg,var(--hv) 0 18px,var(--hvDeep) 18px 20px)}
+.silo.eau{border-radius:var(--r-md) var(--r-md) var(--r-xl) var(--r-xl)}
+.silo.eau i{background:linear-gradient(180deg,var(--eau1),var(--eau2))}
+.silo.eau.low i{background:linear-gradient(180deg,var(--hv),var(--hvDeep))}
 .tank b.n{font-size:58px;line-height:.95;display:block}
-.alert{border-radius:var(--r);padding:16px;margin-bottom:10px;font-weight:700;background:var(--warnBg);border-left:8px solid var(--warn)}
+.tank b.n.l{font-size:46px}
+.alert{border-radius:var(--r);padding:16px;margin-bottom:10px;font-weight:var(--fw-m);background:var(--warnBg);border-left:8px solid var(--warn)}
 .alert.ok{background:var(--okBg);border-left-color:var(--ok)}
 .alert.bad{background:var(--badBg);border-left-color:var(--bad)}
+.alert.info{background:var(--soft);border-left-color:var(--line)}
 .alert b{font-size:21px;display:block}
 .lines{background:var(--card);border-radius:var(--r);padding:6px 16px;margin-bottom:10px}
-.lines .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.lines .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:var(--fw-n)}
 .lines .row:last-child{border:0}
 .lines .row b{white-space:nowrap;flex:none}
 .lines .row>span{flex:0 1 auto}
-.del{width:48px;height:48px;border-radius:12px;color:var(--bad);font-weight:900;font-size:18px;vertical-align:middle}
+.del{width:48px;height:48px;border-radius:var(--r-md);color:var(--bad);font-weight:var(--fw-x);font-size:18px;vertical-align:middle}
 .del[data-c]{width:auto;padding:0 12px;background:var(--badBg);font-size:15px}
-h4{font-size:14px;color:var(--mute);margin:20px 4px 8px;font-weight:800}
-.toast{position:fixed;left:50%;bottom:calc(100px + var(--safe));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:800;opacity:0;transition:.2s;z-index:30;pointer-events:none;width:max-content;max-width:92vw;text-align:center}
+h4{font-size:14px;color:var(--mute);margin:20px 4px 8px;font-weight:var(--fw-b)}
+/* Plus : menu, chantiers, listes */
+.rowb{width:100%;text-align:left;background:var(--card);border-radius:var(--r);box-shadow:var(--sh-card);min-height:72px;padding:12px 16px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center}
+.rowb svg{width:30px;height:30px;stroke:var(--hvTxt);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rowb b{display:block;font-size:19px;font-weight:var(--fw-b)}
+.rowb span{display:block;font-size:14px;color:var(--mute);font-weight:var(--fw-n);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowb em{font-style:normal;font-size:24px;color:var(--mute);font-weight:var(--fw-b)}
+.back{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 12px;border-radius:var(--r-pill);background:var(--soft);font-weight:var(--fw-b);font-size:16px;margin-bottom:12px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:8px}
+.cc{text-align:left;background:var(--card);border-radius:var(--r);box-shadow:var(--sh-card);padding:14px 16px;min-height:84px;border:3px solid transparent;display:grid;gap:4px}
+.cc.cur{border-color:var(--hv)}
+.cc b{font-size:21px;font-weight:var(--fw-x);line-height:1.15;overflow-wrap:anywhere}
+.cc b .pill{font-size:12px;padding:4px 9px;vertical-align:middle;margin-left:6px}
+.cc span{font-size:14px;color:var(--mute);font-weight:var(--fw-m)}
+.cc .bar{background:var(--soft);height:8px;margin-top:4px}
+.more{border-radius:var(--r);background:var(--soft);font-size:28px;font-weight:var(--fw-x);line-height:1}
+.pl .row{padding:8px 0}
+.pn{font-weight:var(--fw-b);font-size:18px;overflow-wrap:anywhere}
+.pa{display:flex;gap:4px;flex:none!important}
+.ib{width:46px;height:48px;border-radius:var(--r-md);background:var(--soft);font-size:20px;font-weight:var(--fw-x)}
+.ib.del{background:transparent}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:6px}
+.addrow .btn{width:auto;min-height:56px}
+.welc{text-align:center;padding:24px 6px}
+.welc img{width:104px;height:104px;border-radius:var(--r-xl);box-shadow:var(--sh-fab)}
+.welc h2{font-size:30px;font-weight:var(--fw-x);margin:16px 0 6px;line-height:1.1}
+.welc p{color:var(--mute);font-weight:var(--fw-n);margin:0 0 18px}
+.welc .fld{text-align:left}
+.danger-z{border:2px solid var(--bad);border-radius:var(--r);padding:0 14px 6px;margin-top:26px}
+.danger-z summary{color:var(--bad)}
+/* fenêtre d'aide « ? » et prise en main (au-dessus de tout, n'efface pas la saisie en cours) */
+.pop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:var(--scrim);display:none;align-items:flex-end;justify-content:center;padding:14px 14px calc(14px + var(--safe))}
+.pop.on{display:flex}
+.popc{background:var(--card);border-radius:var(--r-xl);box-shadow:var(--sh-pop);padding:20px 18px 16px;width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+.popc h3{font-size:24px;font-weight:var(--fw-x);margin:0 0 8px;line-height:1.1}
+.popc p{margin:0 0 10px;font-weight:var(--fw-n);font-size:16px}
+.popc .fx{background:var(--blk);color:var(--blkInk);border-radius:var(--r-md);padding:12px 14px;font-weight:var(--fw-b);font-size:16px;margin:0 0 10px}
+.popc .ex{background:var(--hvSoft);border-radius:var(--r-md);padding:12px 14px;font-weight:var(--fw-m);font-size:15px;margin:0 0 10px}
+.popc .ex>b:first-child,.popc .or>b:first-child{display:block;font-size:12px;font-weight:var(--fw-x);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.popc .or{background:var(--soft);border-radius:var(--r-md);padding:12px 14px;font-size:14px;font-weight:var(--fw-n);margin:0 0 12px}
+.tdots{display:flex;gap:8px;justify-content:center;margin:4px 0 12px}
+.tdots i{width:10px;height:10px;border-radius:var(--r-pill);background:var(--line)}
+.tdots i.on{background:var(--hv);width:26px}
+.tico{width:64px;height:64px;border-radius:var(--r);background:var(--hvSoft);display:grid;place-items:center;margin-bottom:12px}
+.tico svg{width:36px;height:36px;stroke:var(--hvTxt);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* message du bas, avec « Annuler » */
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--safe));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;min-height:52px;border-radius:var(--r-md);font-weight:var(--fw-b);opacity:0;transition:.2s;z-index:45;pointer-events:none;width:max-content;max-width:92vw;text-align:center;display:flex;align-items:center;gap:12px;box-shadow:var(--sh-pop)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.on.act{pointer-events:auto}
+.toast button{flex:none;min-height:48px;padding:0 16px;border-radius:var(--r-sm);background:var(--hv);color:var(--hvInk);font-weight:var(--fw-x)}
+body.hasfab .toast{bottom:calc(168px + var(--safe))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:380px){.f .id{font-size:24px}.big input{font-size:52px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .wide{grid-column:span 2}.kpi b{font-size:28px}}
+@media (max-width:380px){.f .id{font-size:24px}.big input{font-size:52px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .wide{grid-column:span 2}.kpi b{font-size:28px}nav button{font-size:11px}}
 </style>
 </head>
 <body>
-<header class="top"><h1 id="ttl">Forages<small id="chantier"></small></h1><button class="pdfb" id="pdfTop" aria-label="Rapport PDF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>PDF</button></header>
+<header class="top"><div class="tl"><button class="chb" id="chBtn" aria-label="Changer de chantier"><span id="chName"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><h1 id="ttl">Forages</h1></div><button class="pdfb" id="pdfTop" aria-label="Rapport PDF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>PDF</button></header>
 <main class="wrap" id="view"></main>
 <button class="fab" id="fab" aria-label="Ajouter des forages"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="fabT">Forages</span></button>
 <nav id="nav">
   <button data-tab="forages" aria-current="true"><svg viewBox="0 0 24 24"><path d="M12 3v14"/><path d="M8 17l4 4 4-4"/><path d="M5 3h14"/></svg>Forages</button>
   <button data-tab="jour"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Journée</button>
-  <button data-tab="ep"><svg viewBox="0 0 24 24"><path d="M8 3v14a4 4 0 0 0 8 0V3"/><path d="M6 3h12M8 12h8"/></svg>Éprouvettes<span class="dot" id="epDot" hidden></span></button>
-  <button data-tab="stock"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v10l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v10"/></svg>Stock</button>
+  <button data-tab="ep"><svg viewBox="0 0 24 24"><path d="M8 3v14a4 4 0 0 0 8 0V3"/><path d="M6 3h12M8 12h8"/></svg>Éprouv.<span class="dot" id="epDot" hidden></span></button>
+  <button data-tab="stock"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v10l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v10"/></svg>Stock<span class="dot" id="stDot" hidden>!</span></button>
+  <button data-tab="plus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Plus</button>
 </nav>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div class="grab"></div><div id="sc"></div></section>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"><div class="popc" id="popc"></div></div>
+<input type="file" id="bkf" accept=".json,application/json,text/plain" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastU" hidden>Annuler</button></div>
 <script>/* jsPDF 2.5.2 + jspdf-autotable 3.8.4 (MIT) */
 /** @license
  *
@@ -618,9 +745,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 <script>
 {
-const KEY='suivi-injection-v1',VER='2.0';
+/* Toto 3.0 — données : une racine R (réglages de l'app, listes, chantiers) ; S = le chantier ouvert (un seul à la fois).
+   Clé de stockage v3 : 'toto-v3'. L'ancienne clé v2 ('suivi-injection-v1') n'est JAMAIS modifiée ni effacée :
+   elle est lue une seule fois pour créer le premier chantier, et recopiée telle quelle dans '…-avant-v3'. */
+const KEY='toto-v3',KEY_V2='suivi-injection-v1',VER='3.0';
 const OVER=1.5;      // repère d'alerte surconsommation (réel / théorique)
 const EC_MAX=0.55;   // E/C maximal d'un coulis de scellement de clou (CCTG fascicule 68, § 9.4.2)
+const PDFT={accent:[255,90,31],ink:[17,17,17],box:[242,241,238],line:[220,218,212],alt:[247,246,243],bad:[185,28,18],warn:[154,74,6]};   // couleurs du rapport PDF (à aligner sur le bloc de thème CSS)
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fin=n=>Number.isFinite(+n)?+n:0;
@@ -629,7 +760,7 @@ const nfx=(n,d=2)=>fin(n).toLocaleString('fr-FR',{maximumFractionDigits:d});    
 const nplain=(n,d=1)=>fin(n).toFixed(d).replace('.',',');                               // pour le CSV : pas de séparateur de milliers
 const r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100;
 const num=v=>{if(typeof v==='number')return fin(v);const n=parseFloat(String(v??'').replace(/[\s  ]/g,'').replace(',','.'));return Number.isFinite(n)?n:0};
-/* dates : toujours en heure locale du téléphone (toISOString donnait la date UTC = mauvaise date tôt le matin / tard le soir) */
+/* dates : toujours en heure locale du téléphone */
 const p2=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const dt=s=>new Date(s+'T12:00:00');
@@ -641,43 +772,42 @@ const dFR=s=>isISO(s)?p2(dt(s).getDate())+'/'+p2(dt(s).getMonth()+1)+'/'+dt(s).g
 const dDM=s=>dFR(s).slice(0,5);
 const dShort=s=>dt(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
 const isWork=s=>{const w=dt(s).getDay();return w>0&&w<6};
+const workAdd=(s,n)=>{let d=s,k=Math.abs(n),st=n<0?-1:1;while(k>0){d=addDays(d,st);if(isWork(d))k--}return d};   // ± n jours ouvrés
 const uid=()=>(Math.random().toString(36)+'0000000').slice(2,9);
 const plur=(n,s,p)=>n+' '+(n>1?(p||s+'s'):s);
 
 /* ---------- données ---------- */
-const SET0={produit:'Coulis ciment injection',sacKg:25,eauSac:12.5,rendSac:20.8,delai:3};
-function sample(){
-  const t=today(),y=addDays(t,-1),y2=addDays(t,-2);
-  const vols=[13.5,12.8,19.6,12.4,14.1,12.9,16.2];
-  const f=Array.from({length:12},(_,i)=>({id:uid(),nom:'LP'+(i+1),zone:'Zone A',df:76,prof:3,db:25,
-    inj:i<7?{date:i<4?y2:(i<6?y:t),vol:vols[i]}:null}));
-  return {v:2,demo:true,chantier:'Confortement falaise - Zone A',theme:S?S.theme:'auto',lastBk:null,
-    set:{...SET0},forages:f,
-    series:[{id:uid(),date:y2,lot:'Lot 2611-A',n:3,first:1,forages:f.slice(0,4).map(x=>x.id)}],epNext:4,
-    livraisons:[{id:uid(),date:addDays(t,-6),sacs:20}],
-    sacsReels:{[y2]:3},ctrl:{}};
-}
-function blank(){return {v:2,demo:false,chantier:'',theme:'auto',lastBk:null,set:{...SET0},forages:[],series:[],epNext:1,livraisons:[],sacsReels:{},ctrl:{}}}
-/* Lecture tolérante : accepte les données de la version 1 (ou une sauvegarde abîmée) et complète ce qui manque, sans rien perdre. */
-function normalize(o){
+/* Réglages PAR CHANTIER. Forfaits d'eau en litres par jour d'injection : HYPOTHÈSES de départ, à ajuster sur le chantier
+   (ordre de grandeur pour un malaxeur-pompe à coulis de 180 à 250 L de cuve : un rinçage complet cuve + trémie + pompe ≈ 200 L ;
+   mise en eau de 40 m de flexible Ø 25 mm ≈ 20 L, arrondi à 30 L avec la purge). */
+const SET0={produit:'Coulis ciment injection',sacKg:25,eauSac:12.5,rendSac:20.8,delai:3,eauNet:200,eauManche:30,eauDivers:0,cuve:0,eauDelai:1};
+/* Listes GLOBALES (communes à tous les chantiers) : valeurs de départ, modifiables dans Plus > Listes */
+const PRESETS0={zones:[],types:['Ancrage de tête','Ancrage de pied','Ancrage de pourtour','Plaquage','Clou','Tirant','Ancrage de câble'],prefixes:['LP','TP','CL']};
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},arr=x=>Array.isArray(x)?x:[];
+const ulist=(a,max=40)=>{const out=[];for(const v of arr(a)){const s=String(v??'').trim().slice(0,max);if(s&&!out.includes(s))out.push(s)}return out.slice(0,80)};
+const blankChantier=nom=>({id:uid(),nom,arch:false,cree:today(),maj:today(),set:{...SET0},forages:[],series:[],epNext:1,livraisons:[],sacsReels:{},ctrl:{},eauLiv:[],eauReel:{}});
+const blankRoot=()=>({v:3,theme:'auto',lastBk:null,tuto:false,cur:null,presets:{zones:[],types:[...PRESETS0.types],prefixes:[...PRESETS0.prefixes]},chantiers:[]});
+/* Lecture tolérante d'un chantier : accepte les données v1/v2 (un seul chantier à la racine), une sauvegarde abîmée, et complète ce qui manque sans rien perdre. */
+function normChantier(o,defNom){
   if(!o||typeof o!=='object'||!Array.isArray(o.forages))return null;
-  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},arr=x=>Array.isArray(x)?x:[];
   const pos=(v,d,min)=>{const n=num(v);return n>=min?n:d};
-  const st=obj(o.set),R={v:2,demo:!!o.demo,chantier:String(o.chantier??''),theme:['light','dark'].includes(o.theme)?o.theme:'auto',lastBk:isISO(o.lastBk)?o.lastBk:null};
-  R.set={produit:String(st.produit??SET0.produit),sacKg:pos(st.sacKg,SET0.sacKg,1),eauSac:pos(st.eauSac,SET0.eauSac,0.1),rendSac:pos(st.rendSac,SET0.rendSac,0.1),delai:Math.min(60,Math.max(0,Math.round(num(st.delai??SET0.delai))))};
+  const nn=(v,d,max)=>v==null||v===''?d:Math.min(max,Math.max(0,Math.round(num(v))));
+  const st=obj(o.set),t=today();
+  const R={id:String(o.id||uid()),nom:(String(o.nom??o.chantier??'').trim()||defNom||'Chantier').slice(0,80),arch:!!o.arch,cree:isISO(o.cree)?o.cree:t,maj:isISO(o.maj)?o.maj:null};
+  R.set={produit:String(st.produit??SET0.produit),sacKg:pos(st.sacKg,SET0.sacKg,1),eauSac:pos(st.eauSac,SET0.eauSac,0.1),rendSac:pos(st.rendSac,SET0.rendSac,0.1),delai:Math.min(60,Math.max(0,Math.round(num(st.delai??SET0.delai)))),
+    eauNet:nn(st.eauNet,SET0.eauNet,5000),eauManche:nn(st.eauManche,SET0.eauManche,2000),eauDivers:nn(st.eauDivers,SET0.eauDivers,5000),cuve:nn(st.cuve,0,100000),eauDelai:nn(st.eauDelai,SET0.eauDelai,30)};
   const ids=new Set();
-  const pass=p=>p&&typeof p==='object'?{date:isISO(p.date)?p.date:today(),vol:Math.max(0,r1(num(p.vol)))}:null;
+  const pass=p=>p&&typeof p==='object'?{date:isISO(p.date)?p.date:t,vol:Math.max(0,r1(num(p.vol)))}:null;
   R.forages=o.forages.filter(f=>f&&typeof f==='object').map(f=>{
     let id=String(f.id||uid());while(ids.has(id))id=uid();ids.add(id);
     const inj=pass(f.inj);
     if(inj){if(f.inj.res)inj.res=true;const re=arr(f.inj.re).map(pass).filter(p=>p&&p.vol>0);if(re.length)inj.re=re}
-    return {id,nom:String(f.nom??'?'),zone:String(f.zone??''),df:pos(f.df,76,1),prof:pos(f.prof,3,0.01),db:Math.max(0,num(f.db)),inj}});
+    return {id,nom:String(f.nom??'?'),zone:String(f.zone??'').trim(),type:String(f.type??'').trim(),df:pos(f.df,76,1),prof:pos(f.prof,3,0.01),db:Math.max(0,num(f.db)),inj}});
   R.series=arr(o.series).filter(s=>s&&typeof s==='object').map(s=>{
-    const r={id:String(s.id||uid()),date:isISO(s.date)?s.date:today(),lot:String(s.lot??''),n:Math.max(1,Math.round(num(s.n))||1),first:Math.max(0,Math.round(num(s.first))),forages:arr(s.forages).map(String).filter(x=>ids.has(x))};
+    const r={id:String(s.id||uid()),date:isISO(s.date)?s.date:t,lot:String(s.lot??''),n:Math.max(1,Math.round(num(s.n))||1),first:Math.max(0,Math.round(num(s.first))),forages:arr(s.forages).map(String).filter(x=>ids.has(x))};
     for(const j of ['j7','j28']){const e=s[j];if(e&&typeof e==='object'&&(e.ok||num(e.mpa)>0)){r[j]={ok:!!e.ok};if(num(e.mpa)>0)r[j].mpa=num(e.mpa)}}
     return r});
-  /* Numéros d'éprouvettes : la v1 les recalculait à chaque affichage (tri par date) → ils changeaient après une suppression.
-     On fige ici le numéro que chaque série affichait, puis on ne le touche plus jamais. */
+  /* Numéros d'éprouvettes : figés une fois pour toutes (la v1 les recalculait à chaque affichage). */
   let next=1;const numd=R.series.filter(s=>s.first>0);
   numd.forEach(s=>{next=Math.max(next,s.first+s.n)});
   if(numd.length<R.series.length){
@@ -686,19 +816,51 @@ function normalize(o){
     todo.forEach(s=>{s.first=next;next+=s.n});
   }
   R.epNext=Math.max(next,Math.round(num(o.epNext))||1);
-  R.livraisons=arr(o.livraisons).filter(l=>l&&typeof l==='object'&&num(l.sacs)>0).map(l=>({id:String(l.id||uid()),date:isISO(l.date)?l.date:today(),sacs:num(l.sacs)}));
+  R.livraisons=arr(o.livraisons).filter(l=>l&&typeof l==='object'&&num(l.sacs)>0).map(l=>({id:String(l.id||uid()),date:isISO(l.date)?l.date:t,sacs:num(l.sacs)}));
   R.sacsReels={};for(const [k,v] of Object.entries(obj(o.sacsReels)))if(isISO(k)&&v!=null&&v!=='')R.sacsReels[k]=Math.max(0,num(v));
   R.ctrl={};for(const [k,v] of Object.entries(obj(o.ctrl))){if(!isISO(k)||!v||typeof v!=='object')continue;const c={};if(num(v.dens)>0)c.dens=num(v.dens);if(num(v.marsh)>0)c.marsh=num(v.marsh);if(c.dens||c.marsh)R.ctrl[k]=c}
+  R.eauLiv=arr(o.eauLiv).filter(l=>l&&typeof l==='object'&&num(l.l)>0).map(l=>({id:String(l.id||uid()),date:isISO(l.date)?l.date:t,l:Math.round(num(l.l))}));
+  R.eauReel={};for(const [k,v] of Object.entries(obj(o.eauReel)))if(isISO(k)&&v!=null&&v!=='')R.eauReel[k]=Math.max(0,Math.round(num(v)));
+  if(!R.maj){let m='';for(const f of R.forages)if(f.inj){if(f.inj.date>m)m=f.inj.date;for(const p of f.inj.re||[])if(p.date>m)m=p.date}
+    for(const x of [...R.series,...R.livraisons,...R.eauLiv])if(x.date>m)m=x.date;R.maj=m&&m<=t?m:t}
   return R;
 }
-let S=null;
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);
-  if(o&&o.v!==2&&!localStorage.getItem(KEY+'-avant-v2'))localStorage.setItem(KEY+'-avant-v2',raw);   // copie de sécurité des données v1, une seule fois
-  S=normalize(o)}}catch(e){}
-if(!S)S=blank();
+function normPresets(p,defaults){p=obj(p);const has=k=>Array.isArray(p[k]);
+  return {zones:ulist(p.zones),types:has('types')||!defaults?ulist(p.types):[...PRESETS0.types],prefixes:has('prefixes')||!defaults?ulist(p.prefixes,12):[...PRESETS0.prefixes]}}
+function normRoot(o){
+  if(!o||typeof o!=='object'||!Array.isArray(o.chantiers))return null;
+  const ids=new Set(),R={v:3,theme:['light','dark'].includes(o.theme)?o.theme:'auto',lastBk:isISO(o.lastBk)?o.lastBk:null,tuto:!!o.tuto,cur:null,presets:normPresets(o.presets,true),chantiers:[]};
+  o.chantiers.forEach((c,i)=>{const n=normChantier(c,'Chantier '+(i+1));if(!n)return;while(ids.has(n.id))n.id=uid();ids.add(n.id);R.chantiers.push(n)});
+  const cur=R.chantiers.find(c=>c.id===String(o.cur??'')&&!c.arch);R.cur=cur?cur.id:null;
+  return R;
+}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+let R=null,S=null,curRaw=null,migre=false;
+const bind=()=>{S=R.chantiers.find(c=>c.id===R.cur&&!c.arch)||null;if(!S)R.cur=null};
+const addPreset=(k,v,max=40)=>{v=String(v??'').trim().slice(0,max);if(!v||R.presets[k].includes(v))return false;R.presets[k].push(v);return true};
+const prefixOf=nom=>(String(nom).match(/^(.*?)\d+$/)||[])[1]||'';
+(function load(){
+  const raw=LS.get(KEY);
+  if(raw){try{R=normRoot(JSON.parse(raw))}catch(e){}if(!R)LS.set(KEY+'-illisible',raw)}       // jamais vu, mais on ne jette rien
+  if(!R){R=blankRoot();
+    const old=raw?null:LS.get(KEY_V2);
+    if(old){
+      if(!LS.get(KEY_V2+'-avant-v3'))LS.set(KEY_V2+'-avant-v3',old);                           // copie brute des données v2, une seule fois
+      try{const o=JSON.parse(old),c=normChantier(o,'Chantier 1');
+        if(['light','dark'].includes(o&&o.theme))R.theme=o.theme;
+        if(o&&isISO(o.lastBk))R.lastBk=o.lastBk;
+        if(c&&(c.forages.length||c.series.length||c.livraisons.length||String(o.chantier??'').trim())){
+          R.chantiers.push(c);R.cur=c.id;migre=true;
+          c.forages.forEach(f=>{addPreset('zones',f.zone);addPreset('prefixes',prefixOf(f.nom),12)});
+        }}catch(e){}
+    }
+    const s=JSON.stringify(R);if(LS.set(KEY,s))curRaw=s;
+  }else curRaw=raw;
+  bind();
+})();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Enregistrement impossible : mémoire du téléphone pleine');return false}};
-const applyTheme=()=>{const r=document.documentElement;S.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme)};
+const save=()=>{const s=JSON.stringify(R);if(LS.set(KEY,s)){curRaw=s;return true}toast('Enregistrement impossible : mémoire du téléphone pleine');return false};
+const applyTheme=()=>{const r=document.documentElement;R.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',R.theme)};
 
 /* ---------- calculs ---------- */
 const vTheo=f=>Math.max(0,Math.PI/4*((f.df/1000)**2-((f.db||0)/1000)**2)*f.prof*1000);
@@ -709,6 +871,7 @@ const etat=(vol,vt)=>vt>0&&r1(vol)<r1(vt)?'under':(vt>0&&vol/vt>OVER?'over':'ok'
 const byId=id=>S.forages.find(f=>f.id===id);
 const ec=st=>st.sacKg>0?st.eauSac/st.sacKg:0;
 const densTheo=st=>st.rendSac>0?(st.sacKg+st.eauSac)/st.rendSac:0;
+const forfait=st=>st.eauNet+st.eauManche+st.eauDivers;
 const epList=()=>S.series.slice().sort((a,b)=>a.first-b.first).map(s=>({s,first:s.first,last:s.first+s.n-1}));
 const epCode=n=>'EP-'+String(n).padStart(3,'0');
 const epSpan=(a,b,sep)=>a===b?epCode(a):epCode(a)+sep+String(b).padStart(3,'0');
@@ -725,21 +888,25 @@ function rangeTxt(ids){
     flush();if(m)run={p:m[1],a:+m[2],b:+m[2],sa:m[2],sb:m[2]};else out.push(n)}
   flush();return out.join(', ');
 }
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+/* message du bas ; avec « Annuler » quand on lui donne l'état d'avant */
+let undoRaw=null;
+function toast(t,before){const e=$('#toast');$('#toastT').textContent=t;undoRaw=before||null;$('#toastU').hidden=!undoRaw;
+  e.classList.toggle('act',!!undoRaw);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove('on','act');undoRaw=null},undoRaw?7000:2600)}
 
 /* ---------- journées ---------- */
-function days(){
-  const m={};
-  for(const f of S.forages)for(const p of passes(f))(m[p.date]??=[]).push({f,vol:p.vol,re:p.re});
+function days(only){
+  const m={},st=S.set,ff=forfait(st);
+  for(const f of only||S.forages)for(const p of passes(f))(m[p.date]??=[]).push({f,vol:p.vol,re:p.re});
   return Object.keys(m).sort().reverse().map(d=>{
     const vol=m[d].reduce((a,x)=>a+x.vol,0);
-    const sacsT=vol/S.set.rendSac;
+    const sacsT=vol/st.rendSac;
     const reel=S.sacsReels[d];
     const sacs=reel??sacsT;
-    return {date:d,items:m[d],nF:new Set(m[d].map(x=>x.f.id)).size,vol,sacsT,reel,sacs,eau:sacs*S.set.eauSac,ctrl:S.ctrl[d]||{}};
+    const eau=sacs*st.eauSac,eauT=eau+ff,eauR=S.eauReel[d];       // eau = gâchage seul ; eauT = gâchage + forfaits ; eauR = relevé réel éventuel
+    return {date:d,items:m[d],nF:new Set(m[d].map(x=>x.f.id)).size,vol,sacsT,reel,sacs,eau,eauT,eauR,eauJ:eauR??eauT,ctrl:S.ctrl[d]||{}};
   });
 }
-/* ---------- stock (une seule fonction pour l'écran et le PDF) ---------- */
+/* ---------- stock de sacs (une seule fonction pour l'écran et le PDF) ---------- */
 function stockInfo(){
   const D=days(),st=S.set,t=today();
   const recu=S.livraisons.reduce((a,l)=>a+l.sacs,0),conso=D.reduce((a,d)=>a+d.sacs,0),reste=recu-conso;
@@ -748,22 +915,37 @@ function stockInfo(){
   const mesure=tTd>0&&tR>0,rMoy=mesure?tR/tTd:1.2;                       // ×1,2 = simple hypothèse tant que rien n'est injecté
   const restants=S.forages.filter(f=>!f.inj),restT=restants.reduce((a,f)=>a+vTheo(f),0),besoin=restT*rMoy/st.rendSac;
   const manque=Math.max(0,Math.ceil(besoin-reste-1e-9));
+  const auton=moy>0?Math.max(0,reste)/moy:null;
   let rupture=null,commande=null;
-  if(moy>0&&restT>0){let n=Math.min(2000,Math.floor(Math.max(0,reste)/moy)),d=t;while(n>0){d=addDays(d,1);if(isWork(d))n--}rupture=d;
-    let k=st.delai;commande=rupture;while(k>0){commande=addDays(commande,-1);if(isWork(commande))k--}}
+  if(moy>0&&restT>0){rupture=workAdd(t,Math.min(2000,Math.floor(auton)));commande=workAdd(rupture,-st.delai)}
   const urgent=manque>0&&(reste<=0||(commande&&commande<=t));
-  return {D,recu,conso,reste,moy,rMoy,mesure,nRest:restants.length,restT,besoin,manque,rupture,commande,urgent,tR,tTd,nDone:done.length};
+  return {D,recu,conso,reste,moy,rMoy,mesure,nRest:restants.length,restT,besoin,manque,auton,rupture,commande,urgent,tR,tTd,nDone:done.length};
+}
+/* ---------- stock d'eau : même logique que les sacs ----------
+   eau d'un jour d'injection = relevé réel s'il est saisi, sinon sacs × eau/sac + nettoyage + mise en eau des flexibles + divers */
+function eauInfo(I){
+  const st=S.set,t=today(),D=I.D,ff=forfait(st),suivi=S.eauLiv.length>0;
+  const recu=S.eauLiv.reduce((a,l)=>a+l.l,0),conso=D.reduce((a,d)=>a+d.eauJ,0),reste=recu-conso;
+  const last=D.slice(0,5),moy=last.length?last.reduce((a,d)=>a+d.eauJ,0)/last.length:0;
+  const jRest=I.nRest===0?0:(I.moy>0?Math.max(1,Math.ceil(I.besoin/I.moy-1e-9)):null);     // jours d'injection restants (inconnu avant la 1re journée)
+  const gach=I.besoin*st.eauSac,finir=gach+ff*(jRest||0);
+  const manque=Math.max(0,Math.ceil(finir-reste-1e-9));
+  const auton=moy>0?Math.max(0,reste)/moy:null;
+  let rupture=null,remplir=null;
+  if(suivi&&moy>0&&I.nRest>0){rupture=workAdd(t,Math.min(2000,Math.floor(auton)));remplir=workAdd(rupture,-st.eauDelai)}
+  const urgent=suivi&&manque>0&&(reste<=0||(remplir&&remplir<=t));
+  return {suivi,ff,recu,conso,reste,moy,jRest,gach,finir,manque,auton,rupture,remplir,urgent};
 }
 
 /* ---------- rendu sans tout reconstruire ----------
-   On met à jour le DOM en place : le bouton qu'on est en train de toucher n'est jamais détruit (sinon le 1er appui était perdu
-   après une saisie), le panneau ne remonte pas en haut, « Modifier le forage » reste ouvert, le champ en cours de frappe n'est pas écrasé. */
+   On met à jour le DOM en place : le bouton qu'on est en train de toucher n'est jamais détruit, le panneau ne remonte pas en haut,
+   les <details> restent ouverts, le champ en cours de frappe n'est pas écrasé. */
 function morph(o,n){
   if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){o.replaceWith(n);return}
   if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
   for(const a of [...o.attributes])if(!n.hasAttribute(a.name)&&!(a.name==='open'&&o.nodeName==='DETAILS'))o.removeAttribute(a.name);
   for(const a of [...n.attributes])if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
-  if(o.nodeName==='INPUT'&&o.type!=='file'){const v=n.getAttribute('value')??'';if(o.value!==v&&document.activeElement!==o)o.value=v}
+  if(o.nodeName==='INPUT'&&o.type!=='file'&&!o.hasAttribute('data-keep')){const v=n.getAttribute('value')??'';if(o.value!==v&&document.activeElement!==o)o.value=v}
   morphKids(o,n);
 }
 function morphKids(o,n){
@@ -772,50 +954,140 @@ function morphKids(o,n){
 }
 function paint(el,html){const t=document.createElement(el.nodeName);t.innerHTML=html;morphKids(el,t)}
 
+/* ---------- filtre de l'onglet Forages (en mémoire : il repart à zéro quand on change de chantier ou qu'on rouvre l'app) ---------- */
+const newF=()=>({on:true,grp:'zone',zones:[],types:[],st:[]});
+let F=newF();
+const ST_L={todo:'À injecter',done:'Injecté',alert:'Alertes'},GRP_L={zone:'Zone',type:'Type',none:'Aucun'};
+const fAlert=f=>!!f.inj&&etat(vInj(f),vTheo(f))!=='ok';
+const fSt=(f,s)=>s==='todo'?!f.inj:s==='done'?!!f.inj:fAlert(f);
+const fMatch=f=>(!F.zones.length||F.zones.includes(f.zone||''))&&(!F.types.length||F.types.includes(f.type||''))&&(!F.st.length||F.st.some(s=>fSt(f,s)));
+const fCrit=()=>F.zones.length+F.types.length+F.st.length;
+const fActive=()=>F.on&&fCrit()>0;
+const shown=()=>fActive()?S.forages.filter(fMatch):S.forages;
+const fLabel=()=>[...F.st.map(s=>ST_L[s]),...F.zones.map(z=>z||'Sans zone'),...F.types.map(t=>t||'Sans type')].join(' · ');
+const Q=(k,ctx)=>`<button class="q" data-help="${k}"${ctx?` data-hid="${esc(ctx)}"`:''} aria-label="Explication">?</button>`;
+
 /* ---------- vues ---------- */
-let tab='forages',selDay=null;
-const titles={forages:'Forages',jour:'Journée',ep:'Éprouvettes',stock:'Stock & coulis'};
+let tab='forages',sub=null,selDay=null,stockSeg='sacs';
+const titles={forages:'Forages',jour:'Journée',ep:'Éprouvettes',stock:'Stock',plus:'Plus'};
+const subTitles={chantiers:'Chantiers',listes:'Listes',aide:'Aide',app:'Réglages de l’app'};
+const BACK=`<button class="back" data-act="back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Retour</button>`;
 function render(){
-  $('#ttl').firstChild.nodeValue=titles[tab];
-  $('#chantier').textContent=S.chantier||'Chantier sans nom';
-  const fab=S.forages.length>0&&(tab==='forages'||(tab==='ep'&&S.series.length>0));
+  const no=!S;document.body.classList.toggle('nochantier',no);
+  $('#ttl').textContent=no?(R.chantiers.length?'Chantiers':'Toto'):(tab==='plus'&&sub?subTitles[sub]:titles[tab]);
+  $('#chName').textContent=S?S.nom:'';
+  const fab=!no&&S.forages.length>0&&(tab==='forages'||(tab==='ep'&&S.series.length>0));
   $('#fab').style.display=fab?'flex':'none';document.body.classList.toggle('hasfab',fab);
   $('#fabT').textContent=tab==='ep'?'Série':'Forages';
   $('#fab').setAttribute('aria-label',tab==='ep'?'Nouvelle série d’éprouvettes':'Ajouter des forages');
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));
+  if(no){paint($('#view'),R.chantiers.length?vChantiers():vWelcome());return}
   const due=epDue(),dot=$('#epDot');dot.hidden=!due;dot.textContent=due||'';
-  const demo=S.demo?`<p class="demo"><span>Données d’exemple pour tester l’app.</span><button data-act="clear">Tout effacer et commencer</button></p>`:'';
-  paint($('#view'),demo+({forages:vForages,jour:vJour,ep:vEp,stock:vStock}[tab])());
+  const I=stockInfo(),E=eauInfo(I);$('#stDot').hidden=!(I.urgent||I.reste<-1e-9||E.urgent||(E.suivi&&E.reste<-1e-9));
+  paint($('#view'),tab==='plus'?({chantiers:vChantiers,listes:vListes,aide:vAide,app:vApp}[sub]||vPlus)():({forages:vForages,jour:vJour,ep:vEp,stock:vStock}[tab])());
+}
+
+/* premier lancement : un accueil propre qui fait créer le premier chantier */
+function vWelcome(){
+  return `<div class="welc"><img src="icon-192.png" alt="" width="104" height="104">
+  <h2>Bienvenue dans Toto</h2><p>Suivi d’injection de coulis, forage par forage.<br>Tout reste dans ce téléphone, même sans réseau.</p>
+  <div class="fld"><div class="lbl"><span>Nom de ton premier chantier</span></div><input type="text" id="wNom" data-keep data-go="[data-act=wCreate]" placeholder="ex. Falaise RD 12" maxlength="80" ${NI}></div>
+  <div class="actions"><button class="btn hv" data-act="wCreate">Créer le chantier</button>
+  <label class="btn ghost sm" for="bkf">J’ai une sauvegarde à restaurer</label></div></div>`;
+}
+
+const cSum=c=>{const n=c.forages.length,i=c.forages.filter(f=>f.inj).length;return {n,i,txt:n?`${i}/${n} forage${n>1?'s':''} injecté${i>1?'s':''}`:'Aucun forage'}};
+function vChantiers(){
+  const act=R.chantiers.filter(c=>!c.arch),arc=R.chantiers.filter(c=>c.arch);
+  const card=c=>{const s=cSum(c);return `<div class="crow"><button class="cc ${c.id===R.cur?'cur':''}" data-openc="${esc(c.id)}"><b>${esc(c.nom)}${c.id===R.cur?'<i class="pill p-ok">Ouvert</i>':c.arch?'<i class="pill p-todo">Archivé</i>':''}</b><span>${s.txt}</span><span>Dernière activité : ${dFR(c.maj)}</span><div class="bar"><i style="width:${s.n?s.i/s.n*100:0}%"></i></div></button><button class="more" data-chact="${esc(c.id)}" aria-label="Renommer, archiver, supprimer ${esc(c.nom)}">⋯</button></div>`};
+  return `${S?BACK:''}<p class="formula" style="margin:0 4px 12px">Un chantier = un dossier avec ses forages, journées, éprouvettes, stocks et réglages. Un seul est ouvert à la fois : touche-le pour l’ouvrir.</p>
+  <div class="list">${act.map(card).join('')}</div>${act.length?'':`<div class="empty">Aucun chantier en cours.</div>`}
+  <div class="actions"><button class="btn hv" data-act="newC">＋ Nouveau chantier</button></div>
+  ${arc.length?`<details><summary>Chantiers archivés (${arc.length})</summary><div class="list">${arc.map(card).join('')}</div></details>`:''}`;
+}
+
+const ICO={ch:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',li:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  set:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/>',csv:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+  bk:'<path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',aide:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h0"/>',app:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  for:'<path d="M12 3v14"/><path d="M8 17l4 4 4-4"/><path d="M5 3h14"/>',eau:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',flt:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24">${ICO[k]}</svg>`;
+const rowb=(act,ico,t,s)=>`<button class="rowb" data-act="${act}">${svg(ico)}<div><b>${t}</b><span>${s}</span></div><em>›</em></button>`;
+function vPlus(){
+  const st=S.set,nA=R.chantiers.filter(c=>!c.arch).length,bk=R.lastBk?diffDays(R.lastBk,today()):null;
+  return `<div class="list">
+  ${rowb('goCh','ch','Chantiers',esc(S.nom)+' · '+plur(nA,'chantier')+' en cours')}
+  ${rowb('goLi','li','Listes','Zones, types de forage, préfixes')}
+  ${rowb('set','set','Réglages du chantier',esc(st.produit)+' · '+nfx(st.sacKg)+' kg · '+nfx(st.eauSac)+' L eau/sac')}
+  ${rowb('pdf','pdf','Rapport PDF','À envoyer par WhatsApp, mail…')}
+  ${rowb('csv','csv','Tableau Excel (CSV)','Forages, journées, stocks')}
+  ${rowb('backup','bk','Sauvegarde / restauration',bk==null?'Aucune sauvegarde envoyée pour l’instant':bk===0?'Dernière sauvegarde : aujourd’hui':'Dernière sauvegarde : il y a '+bk+' j')}
+  ${rowb('goAide','aide','Aide','Prise en main et explication des calculs')}
+  ${rowb('goApp','app','Réglages de l’app','Affichage clair / sombre, données')}
+  </div><p class="formula" style="text-align:center;margin-top:16px">Toto version ${VER}</p>`;
+}
+
+const LISTS=[['zones','Zones','ex. WZ','zone'],['types','Types de forage','ex. Clou','type'],['prefixes','Préfixes des noms de forage','ex. LP','préfixe']];
+function vListes(){
+  return BACK+`<p class="formula" style="margin:0 4px">Ces listes sont les raccourcis proposés à la création des forages. Elles sont communes à tous les chantiers. Supprimer un nom ici ne modifie aucun forage.</p>`+
+  LISTS.map(([k,t,ph,one])=>{const L=R.presets[k];return `<h4>${t}</h4>
+  ${L.length?`<div class="lines pl">${L.map((v,i)=>`<div class="row"><span class="pn">${esc(v)}</span><span class="pa"><button class="ib" data-pmv="${k}" data-i="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Monter ${esc(v)}">↑</button><button class="ib" data-pmv="${k}" data-i="${i}" data-d="1" ${i<L.length-1?'':'disabled'} aria-label="Descendre ${esc(v)}">↓</button><button class="ib" data-pren="${k}" data-i="${i}" aria-label="Renommer ${esc(v)}">✎</button><button class="ib del" data-pdel="${k}" data-i="${i}" aria-label="Supprimer ${esc(v)}">✕</button></span></div>`).join('')}</div>`:''}
+  <div class="addrow"><input type="text" id="pnew-${k}" data-keep data-go="[data-padd=${k}]" placeholder="Nouveau ${one} (${ph})" maxlength="${k==='prefixes'?12:40}" ${k==='prefixes'?'autocapitalize="characters"':''} ${NI}><button class="btn dark sm" data-padd="${k}">Ajouter</button></div>`}).join('');
+}
+
+function vAide(){
+  const h=(k,t)=>`<button class="rowb" data-help="${k}">${svg('aide')}<div><b>${t}</b></div><em>›</em></button>`;
+  return BACK+`<div class="actions" style="margin:0 0 14px"><button class="btn hv" data-act="tuto">Revoir la prise en main</button></div>
+  <p class="formula" style="margin:0 4px 10px">Partout dans l’app, un petit <b>?</b> à côté d’un chiffre ouvre l’explication du calcul avec les valeurs du chantier.</p>
+  <div class="list">${h('vtheo','Volume théorique d’un forage')}${h('ratio','Réel / théorique')}${h('sacs','Sacs consommés')}${h('surconso','Surconsommation moyenne')}${h('reco','Sacs pour finir et date de commande')}${h('eauJ','Eau d’un jour d’injection')}${h('eauAuto','Autonomie d’eau et date de remplissage')}${h('eauFinir','Eau pour finir le chantier')}${h('ec','Rapport eau / ciment (E/C)')}${h('dens','Densité théorique du coulis')}${h('ep','Échéances des éprouvettes')}${h('glob','Ce qui est commun / par chantier')}</div>`;
+}
+
+function vApp(){
+  const nb=R.chantiers.length,nf_=R.chantiers.reduce((a,c)=>a+c.forages.length,0);
+  return BACK+`<div class="fld"><div class="lbl">Affichage</div><div class="chips">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<button class="chip" data-th="${v}" aria-pressed="${R.theme===v}">${l}</button>`).join('')}</div>
+    <p class="formula">Auto suit le réglage du téléphone. Clair est le plus lisible en plein soleil.</p></div>
+  <div class="lines"><div class="row"><span>Version</span><b class="num">${VER}</b></div><div class="row"><span>Dans ce téléphone</span><b class="num">${plur(nb,'chantier')} · ${plur(nf_,'forage')}</b></div><div class="row"><span>Dernière sauvegarde envoyée</span><b class="num">${R.lastBk?dFR(R.lastBk):'jamais'}</b></div></div>
+  <div class="actions"><button class="btn ghost" data-act="backup">Sauvegarde / restauration</button></div>
+  <details class="danger-z"><summary>Zone de danger</summary>
+    <p class="formula" style="margin:0 0 10px">Pour supprimer un seul chantier : Chantiers, puis le bouton ⋯ du chantier.</p>
+    <button class="btn danger" data-act="wipeAsk">Effacer toutes les données de ce téléphone…</button></details>`;
 }
 
 function vForages(){
-  if(!S.forages.length){const vide=!S.series.length&&!S.livraisons.length;
-    return `<div class="empty"><p style="font-size:20px;color:var(--ink);font-weight:800">Bienvenue dans Toto</p><p>Commence par créer les forages du chantier (ex. LP1 à LP12).</p><div class="actions"><button class="btn hv" data-act="addF">Créer les forages</button>${vide?`<button class="btn ghost" data-act="demo">Voir un exemple rempli</button>`:''}<button class="btn ghost" data-act="set">Réglages du chantier</button></div></div>`}
+  if(!S.forages.length)return `<div class="empty"><p class="hd">Chantier prêt</p><p>Crée maintenant les forages de « ${esc(S.nom)} » (par exemple LP1 à LP12).</p><div class="actions"><button class="btn hv" data-act="addF">Créer les forages</button><button class="btn ghost" data-act="set">Réglages du coulis et de l’eau</button></div></div>`;
   const done=S.forages.filter(f=>f.inj);
   const tT=S.forages.reduce((a,f)=>a+vTheo(f),0),tR=done.reduce((a,f)=>a+vInj(f),0);
   const tTd=done.reduce((a,f)=>a+vTheo(f),0);
   const eps=epByForage('…');
-  const zones=[...new Set(S.forages.map(f=>f.zone||''))];
+  const act=fActive(),L=shown(),key=f=>F.grp==='type'?(f.type||''):F.grp==='zone'?(f.zone||''):'';
+  const groups=[...new Set(L.map(key))];
   const nUnder=done.filter(f=>etat(vInj(f),vTheo(f))==='under').length;
   const card=f=>{
     const vt=vTheo(f),v=vInj(f),r=ratio(f),e=f.inj?etat(v,vt):'todo',nre=f.inj&&f.inj.re?f.inj.re.length:0;
     const pill=!f.inj?`<span class="pill p-todo">À injecter</span>`:`<span class="pill ${e==='under'?'p-bad':e==='over'?'p-warn':'p-ok'}">${vt>0?nf(r*100,0)+' %':'–'}</span>`;
+    const tags=[F.grp!=='type'&&f.type,F.grp==='type'&&f.zone].filter(Boolean).map(esc).join(' · ');
     return `<button class="f ${f.inj?(e==='ok'?'done':e):''}" data-f="${esc(f.id)}">
       <span class="id num">${esc(f.nom)}</span>
-      <span class="spec">Ø${nfx(f.df)} · ${nfx(f.prof)} m · ${f.db?'barre Ø'+nfx(f.db):'sans barre'}${eps[f.id]?' '+eps[f.id].slice(0,2).map(c=>`<span class="tagep">${c}</span>`).join(' ')+(eps[f.id].length>2?` <span class="tagep">+${eps[f.id].length-2}</span>`:''):''}</span>
+      <span class="spec">${tags?tags+' · ':''}Ø${nfx(f.df)} · ${nfx(f.prof)} m · ${f.db?'barre Ø'+nfx(f.db):'sans barre'}${eps[f.id]?' '+eps[f.id].slice(0,2).map(c=>`<span class="tagep">${c}</span>`).join(' ')+(eps[f.id].length>2?` <span class="tagep">+${eps[f.id].length-2}</span>`:''):''}</span>
       <span class="st">${pill}</span>
       <span class="vol">Théo <b class="num">${nf(vt)} L</b>${f.inj?` · Réel <b class="num">${nf(v)} L</b> · ${dDM(f.inj.date)}${nre?` · +${nre} compl.`:''}${f.inj.res?' · tête ✓':''}`:''}</span>
       ${f.inj?`<span class="gauge ${e==='over'?'w':e==='under'?'b':''}"><i style="width:${Math.min(100,r/2*100)}%"></i></span>`:''}
     </button>`};
+  const Ld=L.filter(f=>f.inj);
+  const fbox=act?`<div class="fon" id="fon"><b>Filtre actif : ${L.length} sur ${plur(S.forages.length,'forage')}</b><p>${esc(fLabel())} — ${plur(Ld.length,'injecté')}, ${nf(Ld.reduce((a,f)=>a+vInj(f),0),0)} L</p><div><button data-act="fOff">Désactiver</button><button class="rz" data-act="fReset">✕ Réinitialiser</button></div></div>`
+    :fCrit()?`<div class="fon off" id="fon"><b>Filtre désactivé</b><p>Critères gardés : ${esc(fLabel())}</p><div><button data-act="fOn">Réactiver</button><button class="rz" data-act="fReset">✕ Réinitialiser</button></div></div>`:'';
   return `<div class="sum">
     <div><b class="num">${done.length}/${S.forages.length}</b><span>forages injectés</span></div>
     <div><b class="num">${nf(tR,0)} L</b><span>coulis injecté</span></div>
-    <div><b class="num">${tTd>0?nf(tR/tTd*100,0)+' %':'–'}</b><span>réel / théorique</span></div>
+    <div><b class="num">${tTd>0?nf(tR/tTd*100,0)+' %':'–'}</b><span>réel / théorique ${Q('ratio')}</span></div>
     <div class="bar"><i style="width:${done.length/S.forages.length*100}%"></i></div>
   </div>
-  ${nUnder?`<div class="alert bad"><b>${plur(nUnder,'forage')} sous le volume théorique</b>Remplissage peut-être incomplet : vérifier la profondeur, compléter l’injection.</div>`:''}
-  ${zones.map(z=>`${zones.length>1||z?`<div class="zone">${esc(z||'Sans zone')}</div>`:''}<div class="list">${S.forages.filter(f=>(f.zone||'')===z).map(card).join('')}</div>`).join('')}
-  <p class="formula">Volume théorique = π/4 × (Ø forage² − Ø barre²) × profondeur. Total théorique du chantier : ${nf(tT)} L. Le trait sur la jauge = 100 % du théorique.</p>`;
+  <div class="fbar"><button data-act="flt" aria-pressed="${act}">${svg('flt')}<span>${act?'Filtre actif':'Filtrer'}<small>${act?L.length+' sur '+S.forages.length:'zone, type, statut'}</small></span></button>
+    <button data-act="fGrp"><span>Grouper par<small>${GRP_L[F.grp]} (toucher pour changer)</small></span></button></div>
+  ${fbox}
+  ${nUnder&&!act?`<div class="alert bad"><b>${plur(nUnder,'forage')} sous le volume théorique</b>Remplissage peut-être incomplet : vérifier la profondeur, compléter l’injection.<div class="actions" style="margin-top:10px"><button class="btn ghost sm" data-act="fAlerts">Voir seulement les alertes</button></div></div>`:''}
+  ${L.length?groups.map(g=>{const G=L.filter(f=>key(f)===g);return `${F.grp!=='none'&&(groups.length>1||g)?`<div class="zone"><span>${esc(g||(F.grp==='type'?'Sans type':'Sans zone'))}</span><span>${G.filter(f=>f.inj).length}/${G.length}</span></div>`:''}<div class="list">${G.map(card).join('')}</div>`}).join(''):`<div class="empty">Aucun forage ne correspond au filtre.</div>`}
+  <p class="formula">Volume théorique ${Q('vtheo')} = π/4 × (Ø forage² − Ø barre²) × profondeur. Total théorique du chantier : ${nf(tT)} L. Le trait sur la jauge = 100 % du théorique.</p>`;
 }
 
 function vJour(){
@@ -828,20 +1100,23 @@ function vJour(){
   <div class="kpis">
     <div class="kpi hvk"><b class="num">${nf(d.vol)} L</b><span>coulis injecté</span></div>
     <div class="kpi"><b class="num">${d.nF}</b><span>forage${d.nF>1?'s':''}</span></div>
-    <div class="kpi"><b class="num">${d.reel!=null?nfx(d.reel,1):nf(d.sacs)}</b><span>sacs ${d.reel!=null?'utilisés':'(théorique)'}</span></div>
-    <div class="kpi"><b class="num">${nf(d.eau,0)} L</b><span>eau de gâchage</span></div>
+    <div class="kpi"><b class="num">${d.reel!=null?nfx(d.reel,1):nf(d.sacs)}</b><span>sacs ${d.reel!=null?'utilisés':'(théorique)'} ${Q('sacs')}</span></div>
+    <div class="kpi"><b class="num">${nf(d.eauJ,0)} L</b><span>eau ${d.eauR!=null?'relevée':'(théorique)'} ${Q('eauJ')}</span></div>
   </div>
   <div class="fld"><div class="lbl"><span>Sacs réellement utilisés</span><span>théorique ${nf(d.sacsT)} sacs</span></div>
     <div class="step"><button data-sr="-1" aria-label="moins">−</button><input class="num" id="sr" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${d.reel!=null?nfx(d.reel,1):''}" placeholder="${Math.ceil(d.sacsT-1e-9)}" aria-label="Sacs réellement utilisés"><button data-sr="1" aria-label="plus">+</button></div>
-    <p class="formula">Laisse vide pour utiliser le théorique. Sert au calcul du stock et de l’eau.</p></div>
-  <div class="fld"><div class="lbl"><span>Contrôle du coulis (facultatif)</span><span>densité attendue ≈ ${nf(dT,2)}</span></div>
+    <p class="formula">Laisse vide pour utiliser le théorique. Sert au calcul du stock de sacs et de l’eau.</p></div>
+  <div class="fld"><div class="lbl"><span>Eau réellement consommée (L)</span><span>théorique ${nf(d.eauT,0)} L</span></div>
+    <div class="step"><button data-er="-10" aria-label="moins 10 litres">−</button><input class="num" id="er" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${d.eauR!=null?nf(d.eauR,0):''}" placeholder="${nf(d.eauT,0)}" aria-label="Eau réellement consommée en litres"><button data-er="10" aria-label="plus 10 litres">+</button></div>
+    <p class="formula">Facultatif (relevé de cuve). Théorique = gâchage ${nf(d.eau,0)} L + nettoyage ${nfx(st.eauNet)} L + mise en eau des flexibles ${nfx(st.eauManche)} L${st.eauDivers?' + divers '+nfx(st.eauDivers)+' L':''}.</p></div>
+  <div class="fld"><div class="lbl"><span>Contrôle du coulis (facultatif)</span><span>densité attendue ≈ ${nf(dT,2)} ${Q('dens')}</span></div>
     <div class="row2"><label class="mi"><span>Densité (balance)</span><input class="inp num" id="cd" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${c.dens?nf(c.dens,2):''}" placeholder="${nf(dT,2)}"></label>
     <label class="mi"><span>Cône de Marsh (s)</span><input class="inp num" id="cm" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${c.marsh?nfx(c.marsh,1):''}" placeholder="secondes"></label></div>
     ${c.dens&&Math.abs(dd)>=0.03?`<p class="note warn">Densité ${dd<0?'plus faible':'plus forte'} que le dosage réglé (${dd<0?'−':'+'}${nf(Math.abs(dd),2)}) : ${dd<0?'coulis plus liquide, vérifier l’eau par sac.':'coulis plus épais, vérifier l’eau par sac.'}</p>`:c.dens?`<p class="note ok">Densité conforme au dosage réglé.</p>`:''}
-    <p class="formula">Dosage réglé : E/C = ${nf(ec0,2)} (${nfx(st.eauSac)} L d’eau pour ${nfx(st.sacKg)} kg). Mesures à faire à chaque poste : densité à la balance et écoulement au cône de Marsh.</p></div>
+    <p class="formula">Dosage réglé : E/C ${Q('ec')} = ${nf(ec0,2)} (${nfx(st.eauSac)} L d’eau pour ${nfx(st.sacKg)} kg). Mesures à faire à chaque poste : densité à la balance et écoulement au cône de Marsh.</p></div>
   <div class="fld"><div class="lbl"><span>Injecté le ${dFR(d.date)}</span></div>
     <div class="mini">${d.items.map(x=>`<span>${esc(x.f.nom)} · ${nf(x.vol)} L${x.re?' (compl.)':''}</span>`).join('')}</div></div>
-  <p class="formula">1 sac de ${nfx(st.sacKg)} kg + ${nfx(st.eauSac)} L d’eau ≈ ${nfx(st.rendSac)} L de coulis (réglable dans Stock). L’eau affichée est l’eau de gâchage seule : compter le nettoyage en plus.</p>`;
+  <p class="formula">1 sac de ${nfx(st.sacKg)} kg + ${nfx(st.eauSac)} L d’eau ≈ ${nfx(st.rendSac)} L de coulis (réglable dans Plus > Réglages du chantier).</p>`;
 }
 
 function echBtn(s,j){const e=ech(s,j);
@@ -862,42 +1137,70 @@ function vEp(){
     <div class="ech">${echBtn(s,7)}${echBtn(s,28)}</div>
     <button class="btn ghost sm" data-eds="${esc(s.id)}" style="margin-top:10px">Modifier · résultats</button>
   </div></div>`).join('')}
-  <p class="formula">Touche J7 ou J28 quand les éprouvettes sont écrasées. Les numéros ne changent jamais, même après une suppression.</p>`;
+  <p class="formula">Échéances ${Q('ep')} : touche J7 ou J28 quand les éprouvettes sont écrasées. Les numéros ne changent jamais, même après une suppression.</p>`;
 }
 
 function vStock(){
-  const I=stockInfo(),st=S.set,neg=I.reste<-1e-9;
-  const low=I.urgent||neg;
+  const I=stockInfo(),E=eauInfo(I),st=S.set;
+  const alS=I.urgent||I.reste<-1e-9,alE=E.urgent||(E.suivi&&E.reste<-1e-9);
+  return `<div class="seg"><button data-seg="sacs" aria-pressed="${stockSeg==='sacs'}">Sacs${alS?' ⚠':''}</button><button data-seg="eau" aria-pressed="${stockSeg==='eau'}">Eau${alE?' ⚠':''}</button></div>
+  ${stockSeg==='eau'?vStockEau(I,E):vStockSacs(I)}
+  <h4>Réglages du coulis et de l’eau</h4>
+  <button class="btn ghost" data-act="set">${esc(st.produit)} · ${nfx(st.sacKg)} kg · ${nfx(st.eauSac)} L eau/sac</button>`;
+}
+function vStockSacs(I){
+  const st=S.set,neg=I.reste<-1e-9,low=I.urgent||neg;
   const pct=I.recu>0?Math.max(0,Math.min(100,I.reste/I.recu*100)):0;
   let al='';
   if(neg)al=`<div class="alert bad"><b>Stock négatif (${nf(I.reste,1)} sacs)</b>${I.recu?'Plus de sacs consommés que reçus : il manque une livraison, ou les sacs réels sont à corriger dans Journée.':'Aucune livraison saisie : ajoute les sacs reçus ci-dessous.'}</div>`;
   if(I.nRest===0&&S.forages.length)al+=`<div class="alert ok"><b>Tous les forages sont injectés</b>Plus de coulis à prévoir, hors compléments.</div>`;
-  else if(I.manque>0&&I.urgent)al+=`<div class="alert"><b>Recommander maintenant : ${I.manque} sacs</b>${I.rupture?`Rupture estimée le ${dFR(I.rupture)} (délai de livraison ${st.delai} j ouvrés).`:'Le stock ne couvre pas la suite du chantier.'}</div>`;
-  else if(I.manque>0&&I.commande)al+=`<div class="alert"><b>Recommander avant le ${dFR(I.commande)}</b>${I.manque} sacs à prévoir. Rupture estimée le ${dFR(I.rupture)} (délai de livraison ${st.delai} j ouvrés).</div>`;
-  else if(I.manque>0)al+=`<div class="alert"><b>À commander : ${I.manque} sacs</b>Estimation avant toute injection${I.mesure?'':' (hypothèse de surconsommation × 1,2)'}.</div>`;
+  else if(I.manque>0&&I.urgent)al+=`<div class="alert"><b>Recommander maintenant : ${I.manque} sacs ${Q('reco')}</b>${I.rupture?`Rupture estimée le ${dFR(I.rupture)} (délai de livraison ${st.delai} j ouvrés).`:'Le stock ne couvre pas la suite du chantier.'}</div>`;
+  else if(I.manque>0&&I.commande)al+=`<div class="alert"><b>Recommander avant le ${dFR(I.commande)} ${Q('reco')}</b>${I.manque} sacs à prévoir. Rupture estimée le ${dFR(I.rupture)} (délai de livraison ${st.delai} j ouvrés).</div>`;
+  else if(I.manque>0)al+=`<div class="alert"><b>À commander : ${I.manque} sacs ${Q('reco')}</b>Estimation avant toute injection${I.mesure?'':' (hypothèse de surconsommation × 1,2)'}.</div>`;
   else if(S.forages.length)al+=`<div class="alert ok"><b>Stock suffisant pour finir</b>Au rythme et à la surconsommation actuels.</div>`;
-  const bk=S.lastBk?diffDays(S.lastBk,today()):null;
   return `<div class="tank"><div class="silo ${low?'low':''}"><i style="height:${pct}%"></i></div>
-    <div><b class="n num" ${neg?'style="color:var(--bad)"':''}>${nf(I.reste,0)}</b><span style="font-weight:800">sacs en stock</span>
+    <div><b class="n num" ${neg?'style="color:var(--bad)"':''}>${nf(I.reste,0)}</b><span style="font-weight:var(--fw-b)">sacs en stock</span>
     <p class="formula" style="font-size:14px">${nf(I.recu,0)} reçus · ${nf(I.conso,1)} consommés<br>Moyenne : ${nf(I.moy)} sacs / jour d’injection</p></div></div>
   ${al}
+  <button class="btn dark" data-act="addL" style="margin-bottom:10px">+ Livraison de sacs</button>
   <div class="lines">
     <div class="row"><span>Forages restants</span><b class="num">${I.nRest}</b></div>
     <div class="row"><span>Coulis théorique restant</span><b class="num">${nf(I.restT)} L</b></div>
-    <div class="row"><span>Surconsommation ${I.mesure?'moyenne mesurée':'(hypothèse)'}</span><b class="num">× ${nf(I.rMoy,2)}</b></div>
-    <div class="row"><span>Sacs pour finir</span><b class="num">≈ ${nf(Math.ceil(I.besoin-1e-9),0)}</b></div>
-    <div class="row"><span>Eau de gâchage pour finir</span><b class="num">≈ ${nf(I.besoin*st.eauSac,0)} L</b></div>
+    <div class="row"><span>Surconsommation ${I.mesure?'moyenne mesurée':'(hypothèse)'} ${Q('surconso')}</span><b class="num">× ${nf(I.rMoy,2)}</b></div>
+    <div class="row"><span>Sacs pour finir ${Q('reco')}</span><b class="num">≈ ${nf(Math.ceil(I.besoin-1e-9),0)}</b></div>
+    <div class="row"><span>Autonomie au rythme actuel</span><b class="num">${I.auton!=null?'≈ '+nf(I.auton,1)+' j d’injection':'–'}</b></div>
     <div class="row"><span>${I.manque>0?'À commander au minimum':'Stock suffisant pour finir'}</span><b class="num" style="color:var(${I.manque>0?'--warn':'--ok'})">${I.manque>0?I.manque+' sacs':'✓'}</b></div>
   </div>
-  <button class="btn dark" data-act="addL">+ Livraison de sacs</button>
-  ${S.livraisons.length?`<h4>Livraisons</h4><div class="lines">${S.livraisons.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="row"><span>${dFR(l.date)}</span><span><b class="num">${nfx(l.sacs,1)} sacs</b> <button class="del" data-dell="${esc(l.id)}" aria-label="Supprimer la livraison">✕</button></span></div>`).join('')}</div>`:''}
-  <h4>Réglages du coulis et du chantier</h4>
-  <button class="btn ghost" data-act="set">${esc(st.produit)} · ${nfx(st.sacKg)} kg · ${nfx(st.eauSac)} L eau/sac</button>
-  <h4>Exporter et envoyer</h4>
-  <div class="actions"><button class="btn hv" data-act="pdf">Rapport PDF (WhatsApp, mail…)</button>
-  <button class="btn ghost" data-act="csv">Tableau Excel (CSV)</button>
-  <button class="btn ghost" data-act="backup">Sauvegarde / restauration</button></div>
-  <p class="formula">${bk==null?'Aucune sauvegarde envoyée pour l’instant : les données sont uniquement dans ce téléphone.':bk===0?'Dernière sauvegarde : aujourd’hui.':'Dernière sauvegarde : il y a '+bk+' j.'}</p>`;
+  ${S.livraisons.length?`<h4>Livraisons de sacs</h4><div class="lines">${S.livraisons.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="row"><span>${dFR(l.date)}</span><span><b class="num">${nfx(l.sacs,1)} sacs</b> <button class="del" data-dell="${esc(l.id)}" aria-label="Supprimer la livraison">✕</button></span></div>`).join('')}</div>`:''}`;
+}
+function vStockEau(I,E){
+  const st=S.set,neg=E.suivi&&E.reste<-1e-9,low=E.urgent||neg,ref=st.cuve>0?st.cuve:E.recu;
+  const pct=E.suivi&&ref>0?Math.max(0,Math.min(100,E.reste/ref*100)):0;
+  let al='';
+  if(!E.suivi)al=`<div class="alert info"><b>Stock d’eau non suivi</b>Ajoute le premier remplissage de cuve pour suivre l’eau restante. Les besoins ci-dessous sont déjà calculés.</div>`;
+  else{
+    if(neg)al=`<div class="alert bad"><b>Stock d’eau négatif (${nf(E.reste,0)} L)</b>Plus d’eau consommée que reçue : il manque un remplissage, ou les forfaits sont trop forts (Réglages), ou saisis l’eau réelle dans Journée.</div>`;
+    if(I.nRest===0&&S.forages.length)al+=`<div class="alert ok"><b>Tous les forages sont injectés</b>Plus d’eau à prévoir, hors compléments et nettoyage final.</div>`;
+    else if(E.manque>0&&E.urgent)al+=`<div class="alert"><b>Remplir maintenant ${Q('eauAuto')}</b>Il manque environ ${nf(E.manque,0)} L pour finir.${E.rupture?` Cuve vide estimée le ${dFR(E.rupture)} (délai de remplissage ${st.eauDelai} j ouvrés).`:''}</div>`;
+    else if(E.manque>0&&E.remplir)al+=`<div class="alert"><b>Remplir avant le ${dFR(E.remplir)} ${Q('eauAuto')}</b>Environ ${nf(E.manque,0)} L à prévoir. Cuve vide estimée le ${dFR(E.rupture)} (délai de remplissage ${st.eauDelai} j ouvrés).</div>`;
+    else if(E.manque>0)al+=`<div class="alert"><b>À prévoir : ${nf(E.manque,0)} L ${Q('eauFinir')}</b>Estimation avant toute injection${I.mesure?'':' (hypothèse de surconsommation × 1,2)'}.</div>`;
+    else if(S.forages.length)al+=`<div class="alert ok"><b>Eau suffisante pour finir</b>Au rythme et aux forfaits actuels.</div>`;
+  }
+  return `<div class="tank"><div class="silo eau ${low?'low':''}"><i style="height:${pct}%"></i></div>
+    <div><b class="n l num" ${neg?'style="color:var(--bad)"':''}>${E.suivi?nf(E.reste,0)+' L':'– L'}</b><span style="font-weight:var(--fw-b)">d’eau en stock${st.cuve>0&&E.suivi?' · cuve de '+nf(st.cuve,0)+' L':''}</span>
+    <p class="formula" style="font-size:14px">${nf(E.recu,0)} L reçus · ${nf(E.conso,0)} L consommés<br>Moyenne : ${nf(E.moy,0)} L / jour d’injection</p></div></div>
+  ${al}
+  <button class="btn dark" data-act="addE" style="margin-bottom:10px">+ Remplissage / livraison d’eau</button>
+  <div class="lines">
+    <div class="row"><span>Autonomie au rythme actuel ${Q('eauAuto')}</span><b class="num">${E.suivi&&E.auton!=null?'≈ '+nf(E.auton,1)+' j d’injection':'–'}</b></div>
+    <div class="row"><span>Forfait par jour d’injection ${Q('eauJ')}</span><b class="num">${nf(E.ff,0)} L</b></div>
+    <div class="row"><span>Jours d’injection restants (estimés)</span><b class="num">${E.jRest==null?'?':'≈ '+E.jRest}</b></div>
+    <div class="row"><span>Eau de gâchage pour finir</span><b class="num">≈ ${nf(E.gach,0)} L</b></div>
+    <div class="row"><span>Eau pour finir, forfaits compris ${Q('eauFinir')}</span><b class="num">≈ ${nf(E.finir,0)} L</b></div>
+    ${E.suivi?`<div class="row"><span>${E.manque>0?'À prévoir en plus':'Eau suffisante pour finir'}</span><b class="num" style="color:var(${E.manque>0?'--warn':'--ok'})">${E.manque>0?nf(E.manque,0)+' L':'✓'}</b></div>`:''}
+  </div>
+  <p class="formula">Forfaits : nettoyage ${nfx(st.eauNet)} L + mise en eau des flexibles ${nfx(st.eauManche)} L${st.eauDivers?' + divers '+nfx(st.eauDivers)+' L':''} par jour d’injection — valeurs de départ à ajuster dans les réglages.${E.jRest==null&&I.nRest?' Avant la 1re journée d’injection, le nombre de jours restants est inconnu : seul le gâchage est compté.':''}</p>
+  ${S.eauLiv.length?`<h4>Remplissages / livraisons d’eau</h4><div class="lines">${S.eauLiv.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="row"><span>${dFR(l.date)}</span><span><b class="num">${nf(l.l,0)} L</b> <button class="del" data-dele="${esc(l.id)}" aria-label="Supprimer le remplissage">✕</button></span></div>`).join('')}</div>`:''}`;
 }
 
 /* ---------- panneaux ---------- */
@@ -907,7 +1210,7 @@ function open(html){const fresh=!isOpen||$('#sc').dataset.kind!==draft.kind;
   if(fresh){$('#sc').innerHTML=XBTN+html;$('#sc').dataset.kind=draft.kind;$('#sheet').scrollTop=0}else paint($('#sc'),XBTN+html);
   isOpen=true;$('#sheet').classList.add('on');$('#scrim').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');document.body.classList.add('lock')}
 function close(){isOpen=false;const a=document.activeElement;if(a&&$('#sheet').contains(a))a.blur();
-  $('#sheet').classList.remove('on');$('#scrim').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');document.body.classList.remove('lock');
+  $('#sheet').classList.remove('on');$('#scrim').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');if(!popOpen)document.body.classList.remove('lock');
   if(pendingReload)location.reload()}
 $('#scrim').onclick=close;
 
@@ -915,6 +1218,10 @@ const DF=[51,64,76,90,115],DB=[0,20,25,28,32,40];
 const NI=`autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"`;
 function chips(key,vals,cur,fmt){const autre=!vals.includes(cur);
   return `<div class="chips">${vals.map(v=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${v===cur}">${fmt(v)}</button>`).join('')}<input class="inp num chipin ${autre?'on':''}" data-in="${key}" inputmode="numeric" ${NI} value="${autre?nfx(cur):''}" placeholder="Autre" aria-label="Autre diamètre en mm"></div>`}
+/* choix d'un texte : un appui sur une puce des listes, OU un nom sur mesure (+ « ajouter aux listes » d'un appui) */
+function pick(key,list,cur,o){const c=String(cur??''),custom=!!c.trim()&&!list.includes(c.trim());
+  return `<div class="chips">${o.none?`<button class="chip sm" data-pk="${key}" data-v="" aria-pressed="${!c.trim()}">${o.none}</button>`:''}${list.map(v=>`<button class="chip sm" data-pk="${key}" data-v="${esc(v)}" aria-pressed="${v===c.trim()}">${esc(v)}</button>`).join('')}<input type="text" class="chiptx ${custom?'on':''}" data-in="${key}" value="${custom?esc(c):''}" placeholder="${o.ph}" aria-label="${o.ph}" maxlength="${o.max||40}" ${o.caps?'autocapitalize="characters"':''} ${NI}></div>${custom?`<button class="btn sm addp" data-addp="${o.lst}" data-from="${key}">＋ Ajouter « ${esc(c.trim())} » aux listes</button>`:''}`}
+const zoneList=()=>{const l=[...R.presets.zones];if(S)for(const f of S.forages)if(f.zone&&!l.includes(f.zone))l.push(f.zone);return l};
 function stepper(key,val,step,dec=1){return `<div class="step"><button data-st="${key}" data-d="-${step}" aria-label="moins">−</button><input class="num" data-in="${key}" inputmode="${dec?'decimal':'numeric'}" ${NI} value="${dec?nfx(val,2):nf(val,0)}"><button data-st="${key}" data-d="${step}" aria-label="plus">+</button></div>`}
 const dateFld=(lbl,d)=>{const t=today(),y=addDays(t,-1);return `<div class="fld"><div class="lbl"><span>${lbl}</span></div>
     <div class="chips" style="margin-bottom:10px"><button class="chip sm" data-k="date" data-v="${t}" aria-pressed="${d===t}">Aujourd’hui</button><button class="chip sm" data-k="date" data-v="${y}" aria-pressed="${d===y}">Hier</button></div>
@@ -922,22 +1229,23 @@ const dateFld=(lbl,d)=>{const t=today(),y=addDays(t,-1);return `<div class="fld"
 const geomErr=d=>d.db>=d.df?'La barre est aussi grosse que le forage : vérifier les diamètres.':'';
 
 function sheetAddF(){
-  const n=S.forages.length;
-  const pre=n?(S.forages[n-1].nom.match(/^\D*/)||['LP'])[0]:'LP';
-  const lastN=n?+(S.forages[n-1].nom.match(/\d+$/)||[0])[0]:0;
-  const l=n?S.forages[n-1]:{df:76,prof:3,db:25,zone:''};
-  draft={kind:'addF',pre:pre||'LP',from:lastN+1,to:lastN+12,df:l.df,prof:l.prof,db:l.db,zone:l.zone||''};
+  const n=S.forages.length,l=n?S.forages[n-1]:{df:76,prof:3,db:25,zone:'',type:''};
+  const pre=n?(l.nom.match(/^\D*/)||[''])[0]:(R.presets.prefixes[0]||'LP');
+  const lastN=n?+(l.nom.match(/\d+$/)||[0])[0]:0;
+  draft={kind:'addF',pre,from:lastN+1,to:lastN+12,df:l.df,prof:l.prof,db:l.db,zone:l.zone||'',type:l.type||''};
   drawAddF();
 }
-const addFNames=d=>{const ex=new Set(S.forages.map(f=>f.nom)),all=[];for(let i=d.from;i<=d.to&&all.length<=200;i++)all.push(d.pre+i);return {all,neu:all.filter(x=>!ex.has(x))}};
+const addFNames=d=>{const ex=new Set(S.forages.map(f=>f.nom)),p=String(d.pre??'').trim(),all=[];for(let i=d.from;i<=d.to&&all.length<=200;i++)all.push(p+i);return {all,neu:all.filter(x=>!ex.has(x))}};
 function drawAddF(){
-  const d=draft,{all,neu}=addFNames(d),cnt=neu.length,v=vTheo(d),err=geomErr(d),trop=all.length>200;
-  open(`<h2>Nouveaux forages</h2><p class="sub">Même diamètre, profondeur et barre pour toute la série.</p>
+  const d=draft,{all,neu}=addFNames(d),cnt=neu.length,v=vTheo(d),err=geomErr(d),trop=all.length>200,p=String(d.pre??'').trim();
+  open(`<h2>Nouveaux forages</h2><p class="sub">Même zone, type, diamètre, profondeur et barre pour toute la série.</p>
   <div class="res"><div><small>Volume théorique par forage</small><b class="num">${nf(v)} L</b></div><div style="text-align:right"><small>${plur(cnt,'forage')}</small><b class="num" style="font-size:22px">${nf(v*cnt)} L</b></div></div>
-  <div class="fld"><div class="lbl"><span>Nom</span><span>${esc(d.pre)}${d.from} → ${esc(d.pre)}${d.to}</span></div>
-    <div class="row2"><input type="text" data-in="pre" value="${esc(d.pre)}" aria-label="Préfixe" autocapitalize="characters" maxlength="12" ${NI}><input type="text" data-in="zone" value="${esc(d.zone)}" placeholder="Zone (facultatif)" aria-label="Zone" maxlength="40" ${NI}></div>
-    <div class="lbl" style="margin-top:12px">De</div>${stepper('from',d.from,1,0)}<div class="lbl" style="margin-top:10px">À</div>${stepper('to',d.to,1,0)}
+  <div class="fld"><div class="lbl"><span>Préfixe du nom</span><span>${esc(p)}${d.from} → ${esc(p)}${d.to}</span></div>
+    ${pick('pre',R.presets.prefixes,d.pre,{ph:'Autre préfixe',lst:'prefixes',max:12,caps:1})}
+    <div class="lbl" style="margin-top:12px">Du n°</div>${stepper('from',d.from,1,0)}<div class="lbl" style="margin-top:10px">Au n°</div>${stepper('to',d.to,1,0)}
     ${trop?`<p class="note bad">200 forages maximum à la fois.</p>`:all.length>cnt?`<p class="note warn">${plur(all.length-cnt,'nom existe','noms existent')} déjà : ${all.length-cnt>1?'ils ne seront pas recréés':'il ne sera pas recréé'}.</p>`:''}</div>
+  <div class="fld"><div class="lbl"><span>Zone</span></div>${pick('zone',zoneList(),d.zone,{none:'Aucune',ph:'Autre zone',lst:'zones'})}</div>
+  <div class="fld"><div class="lbl"><span>Type de forage</span></div>${pick('type',R.presets.types,d.type,{none:'Aucun',ph:'Autre type',lst:'types'})}</div>
   <div class="fld"><div class="lbl"><span>Ø forage (mm)</span></div>${chips('df',DF,d.df,v=>v)}</div>
   <div class="fld"><div class="lbl"><span>Profondeur</span><span class="unit">mètres</span></div>${stepper('prof',d.prof,0.5)}</div>
   <div class="fld"><div class="lbl"><span>Ø barre (mm)</span></div>${chips('db',DB,d.db,v=>v?v:'Sans')}${err?`<p class="note bad">${err}</p>`:''}</div>
@@ -946,12 +1254,13 @@ function drawAddF(){
 
 function sheetF(id){
   const f=byId(id);if(!f)return;
-  draft={kind:'inj',id,vol:f.inj?f.inj.vol:r1(vTheo(f)),date:f.inj?f.inj.date:today(),res:!!(f.inj&&f.inj.res),df:f.df,prof:f.prof,db:f.db,nom:f.nom,zone:f.zone||''};
+  draft={kind:'inj',id,vol:f.inj?f.inj.vol:r1(vTheo(f)),date:f.inj?f.inj.date:today(),res:!!(f.inj&&f.inj.res),df:f.df,prof:f.prof,db:f.db,nom:f.nom,zone:f.zone||'',type:f.type||''};
   drawF();
 }
 function drawF(){
   const d=draft,f=byId(d.id),vt=vTheo(d),re=f.inj&&f.inj.re||[],vre=re.reduce((a,p)=>a+p.vol,0),tot=d.vol+vre,r=vt>0?tot/vt:0,e=etat(tot,vt),err=geomErr(d);
-  open(`<h2>${esc(d.nom||f.nom)}</h2><p class="sub">Ø${nfx(d.df)} · ${nfx(d.prof)} m · ${d.db?'barre Ø'+nfx(d.db):'sans barre'} — théorique <b class="num">${nf(vt)} L</b></p>
+  const tags=[f.zone,f.type].filter(Boolean).map(esc).join(' · ');
+  open(`<h2>${esc(d.nom||f.nom)}</h2><p class="sub">${tags?tags+' · ':''}Ø${nfx(d.df)} · ${nfx(d.prof)} m · ${d.db?'barre Ø'+nfx(d.db):'sans barre'} — théorique <b class="num">${nf(vt)} L</b> ${Q('vtheo',d.id)}</p>
   <div class="fld"><div class="lbl"><span>Volume injecté${re.length?' (1re injection)':''}</span><span>litres</span></div>
     <div class="big"><input class="num" data-in="vol" inputmode="decimal" ${NI} value="${nf(d.vol)}" aria-label="Volume injecté en litres"><span class="unit">L</span></div>
     <div class="quick">
@@ -959,7 +1268,7 @@ function drawF(){
       <button class="wide" data-add="${S.set.rendSac}">+1 sac (${nfx(S.set.rendSac)} L)</button><button class="wide" data-act="theo">= Théorique</button>
     </div>
     <div class="cmp">${re.length?`<div class="row"><span>Total avec compléments</span><span class="num">${nf(tot)} L</span></div>`:''}
-    <div class="row"><span>Réel / théorique</span><span style="color:var(${e==='over'?'--warn':e==='under'?'--bad':'--ok'})">${vt>0?nf(r*100,0)+' %':'–'}${e==='over'?' · surconsommation':e==='under'?' · sous le théorique':''}</span></div></div>
+    <div class="row"><span>Réel / théorique ${Q('ratio',d.id)}</span><span style="color:var(${e==='over'?'--warn':e==='under'?'--bad':'--ok'})">${vt>0?nf(r*100,0)+' %':'–'}${e==='over'?' · surconsommation':e==='under'?' · sous le théorique':''}</span></div></div>
     ${e==='under'?`<p class="note bad">Moins que le volume du forage : remplissage incomplet ? Vérifier la profondeur réelle, puis compléter.</p>`:e==='over'?`<p class="note warn">Forte surconsommation : fuite dans une fracture ? Voir avec le chef de chantier : chaussette, ou injection par passes successives.</p>`:''}
   </div>
   <div class="fld"><button class="chip tog" data-act="res" aria-pressed="${d.res}"><i>${d.res?'✓':''}</i><span>Coulis propre ressorti en tête de forage</span></button>
@@ -969,8 +1278,10 @@ function drawF(){
   ${f.inj?`<button class="btn dark" data-act="addRe">+ Complément / réinjection</button>`:''}</div>
   ${re.length?`<h4>Compléments (réinjections)</h4><div class="lines">${re.map((p,i)=>`<div class="row"><span>${dFR(p.date)}</span><span><b class="num">+ ${nf(p.vol)} L</b> <button class="del" data-delre="${i}" aria-label="Supprimer le complément">✕</button></span></div>`).join('')}</div>`:''}
   ${f.inj?`<button class="btn danger" data-act="unInj">Remettre « à injecter »</button>`:''}
-  <details><summary>Modifier le forage</summary>
-    <div class="fld"><div class="lbl">Nom et zone</div><div class="row2"><input type="text" data-in="nom" value="${esc(d.nom)}" aria-label="Nom" maxlength="16" autocapitalize="characters" ${NI}><input type="text" data-in="zone" value="${esc(d.zone)}" placeholder="Zone" aria-label="Zone" maxlength="40" ${NI}></div></div>
+  <details><summary>Modifier le forage (nom, zone, type, dimensions)</summary>
+    <div class="fld"><div class="lbl">Nom</div><input type="text" data-in="nom" value="${esc(d.nom)}" aria-label="Nom" maxlength="16" autocapitalize="characters" ${NI}></div>
+    <div class="fld"><div class="lbl">Zone</div>${pick('zone',zoneList(),d.zone,{none:'Aucune',ph:'Autre zone',lst:'zones'})}</div>
+    <div class="fld"><div class="lbl">Type de forage</div>${pick('type',R.presets.types,d.type,{none:'Aucun',ph:'Autre type',lst:'types'})}</div>
     <div class="fld"><div class="lbl">Ø forage (mm)</div>${chips('df',DF,d.df,v=>v)}</div>
     <div class="fld"><div class="lbl">Profondeur (m)</div>${stepper('prof',d.prof,0.5)}</div>
     <div class="fld"><div class="lbl">Ø barre (mm)</div>${chips('db',DB,d.db,v=>v?v:'Sans')}${err?`<p class="note bad">${err}</p>`:''}</div>
@@ -999,7 +1310,7 @@ function sheetS(id){
 function drawS(){
   const d=draft,s=d.id&&S.series.find(x=>x.id===d.id),start=s?s.first:S.epNext;
   const res=j=>`<label class="mi"><span>J${j} · ${dDM(addDays(d.date,j))} (MPa)</span><input class="inp num" data-in="mpa${j}" inputmode="decimal" ${NI} value="${d['mpa'+j]?nfx(d['mpa'+j],1):''}" placeholder="—"></label>`;
-  open(`<h2>${s?'Modifier la série':'Série d’éprouvettes'}</h2><p class="sub">${s?'Numéros':'Numéros attribués automatiquement'} : ${epCode(start)}${d.n>1?' → '+epCode(start+d.n-1):''}. Écrasement J7 le ${dDM(addDays(d.date,7))}, J28 le ${dDM(addDays(d.date,28))}.</p>
+  open(`<h2>${s?'Modifier la série':'Série d’éprouvettes'}</h2><p class="sub">${s?'Numéros':'Numéros attribués automatiquement'} : ${epCode(start)}${d.n>1?' → '+epCode(start+d.n-1):''}. Écrasement J7 le ${dDM(addDays(d.date,7))}, J28 le ${dDM(addDays(d.date,28))}. ${Q('ep')}</p>
   ${s?'':`<div class="fld"><div class="lbl"><span>Nombre d’éprouvettes</span><span>3 par échéance en général</span></div>${stepper('n',d.n,1,0)}</div>`}
   ${dateFld('Date de prélèvement',d.date)}
   <div class="fld"><div class="lbl">Ciment / n° de lot</div><input type="text" data-in="lot" value="${esc(d.lot)}" placeholder="ex. Lot 2611-A" maxlength="60" ${NI}></div>
@@ -1012,42 +1323,232 @@ function drawS(){
 }
 
 function sheetL(){draft={kind:'liv',date:today(),sacs:20};drawL()}
-function drawL(){open(`<h2>Livraison</h2><p class="sub">Sacs de ${nfx(S.set.sacKg)} kg reçus sur le chantier.</p>
+function drawL(){open(`<h2>Livraison de sacs</h2><p class="sub">Sacs de ${nfx(S.set.sacKg)} kg reçus sur le chantier.</p>
   <div class="fld"><div class="lbl">Nombre de sacs</div>${stepper('sacs',draft.sacs,5,0)}</div>
   ${dateFld('Date de livraison',draft.date)}
   <div class="actions"><button class="btn hv" data-act="saveL">Ajouter ${plur(draft.sacs,'sac')}</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
 
-function sheetSet(){const s=S.set;draft={kind:'set',...s,chantier:S.chantier,theme:S.theme};drawSet()}
-function drawSet(){const d=draft,e=ec(d),dT=densTheo(d);open(`<h2>Réglages</h2><p class="sub">Reprendre les valeurs de la fiche technique du coulis.</p>
-  <div class="fld"><div class="lbl">Nom du chantier</div><input type="text" data-in="chantier" value="${esc(d.chantier)}" maxlength="80" ${NI}></div>
+function sheetE(){const st=S.set,E=eauInfo(stockInfo()),plein=st.cuve>0?Math.max(0,Math.round(st.cuve-Math.max(0,E.reste))):0;
+  const lastL=S.eauLiv.length?S.eauLiv[S.eauLiv.length-1].l:1000;
+  draft={kind:'eau',date:today(),l:plein>0?plein:lastL,plein};drawE()}
+function drawE(){const d=draft,st=S.set;open(`<h2>Remplissage d’eau</h2><p class="sub">Eau ajoutée dans la cuve ou livrée sur le chantier, en litres.${st.cuve>0?'':' Astuce : renseigne la capacité de la cuve dans les réglages pour remplir d’un appui.'}</p>
+  <div class="fld"><div class="lbl"><span>Volume d’eau</span><span class="unit">litres</span></div>${stepper('l',d.l,100,0)}
+    <div class="chips" style="margin-top:10px">${d.plein>0?`<button class="chip sm" data-k="l" data-v="${d.plein}" aria-pressed="${d.l===d.plein}">Plein de la cuve : ${nf(d.plein,0)} L</button>`:''}${[200,500,1000].map(v=>`<button class="chip sm" data-k="l" data-v="${v}" aria-pressed="${d.l===v}">${nf(v,0)}</button>`).join('')}</div></div>
+  ${dateFld('Date du remplissage',d.date)}
+  <div class="actions"><button class="btn hv" data-act="saveE">Ajouter ${nf(d.l,0)} L d’eau</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
+
+function sheetSet(){draft={kind:'set',...S.set,nom:S.nom};drawSet()}
+function drawSet(){const d=draft,e=ec(d),dT=densTheo(d);open(`<h2>Réglages du chantier</h2><p class="sub">Valables pour « ${esc(S.nom)} » uniquement. Reprendre les valeurs de la fiche technique du coulis.</p>
+  <div class="fld"><div class="lbl">Nom du chantier</div><input type="text" data-in="nom" value="${esc(d.nom)}" maxlength="80" ${NI}></div>
+  <h4>Coulis</h4>
   <div class="fld"><div class="lbl">Produit</div><input type="text" data-in="produit" value="${esc(d.produit)}" maxlength="60" ${NI}></div>
   <div class="fld"><div class="lbl"><span>Poids d’un sac</span><span class="unit">kg</span></div>${stepper('sacKg',d.sacKg,5,0)}</div>
   <div class="fld"><div class="lbl"><span>Eau par sac</span><span class="unit">litres</span></div>${stepper('eauSac',d.eauSac,0.5)}</div>
   <div class="fld"><div class="lbl"><span>Coulis obtenu par sac</span><span class="unit">litres</span></div>${stepper('rendSac',d.rendSac,0.1)}</div>
-  <div class="res"><div><small>Eau / ciment (E/C)</small><b class="num">${nf(e,2)}</b></div><div style="text-align:right"><small>Densité théorique du coulis</small><b class="num">${nf(dT,2)}</b></div></div>
+  <div class="res"><div><small>Eau / ciment (E/C) ${Q('ec')}</small><b class="num">${nf(e,2)}</b></div><div style="text-align:right"><small>Densité théorique ${Q('dens')}</small><b class="num">${nf(dT,2)}</b></div></div>
   ${e>EC_MAX+1e-9?`<p class="note bad" style="margin:0 4px 10px">E/C au-dessus de ${nf(EC_MAX,2)} : maximum du CCTG fascicule 68 pour un coulis de scellement de clou. Vérifier la fiche technique et le marché.</p>`:''}
   ${dT<1.3||dT>2.4?`<p class="note warn" style="margin:0 4px 10px">Densité théorique inhabituelle : vérifier le poids du sac, l’eau et le volume obtenu.</p>`:''}
-  <div class="fld"><div class="lbl"><span>Délai de livraison</span><span class="unit">jours ouvrés</span></div>${stepper('delai',d.delai,1,0)}</div>
-  <div class="fld"><div class="lbl">Affichage</div><div class="chips">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<button class="chip" data-th="${v}" aria-pressed="${d.theme===v}">${l}</button>`).join('')}</div></div>
+  <div class="fld"><div class="lbl"><span>Délai de livraison des sacs</span><span class="unit">jours ouvrés</span></div>${stepper('delai',d.delai,1,0)}</div>
+  <h4>Eau — forfaits par jour d’injection (à ajuster) ${Q('eauJ')}</h4>
+  <div class="fld"><div class="lbl"><span>Nettoyage de la machine</span><span class="unit">litres / jour</span></div>${stepper('eauNet',d.eauNet,25,0)}</div>
+  <div class="fld"><div class="lbl"><span>Mise en eau des flexibles</span><span class="unit">litres / jour</span></div>${stepper('eauManche',d.eauManche,5,0)}</div>
+  <div class="fld"><div class="lbl"><span>Divers (lavage, outils…)</span><span class="unit">litres / jour</span></div>${stepper('eauDivers',d.eauDivers,10,0)}</div>
+  <div class="res"><div><small>Forfait d’eau par jour d’injection</small><b class="num">${nf(forfait(d),0)} L</b></div><div style="text-align:right"><small>+ gâchage</small><b class="num" style="font-size:22px">${nfx(d.eauSac)} L / sac</b></div></div>
+  <div class="fld"><div class="lbl"><span>Capacité de la cuve (facultatif)</span><span class="unit">litres · 0 = non renseignée</span></div>${stepper('cuve',d.cuve,100,0)}</div>
+  <div class="fld"><div class="lbl"><span>Délai pour faire remplir la cuve</span><span class="unit">jours ouvrés</span></div>${stepper('eauDelai',d.eauDelai,1,0)}</div>
   <div class="actions"><button class="btn hv" data-act="saveSet">Enregistrer</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
 
-function sheetBackup(){draft={kind:'bk'};open(`<h2>Sauvegarde</h2><p class="sub">Les données sont uniquement dans ce téléphone. Envoie-toi une sauvegarde de temps en temps (WhatsApp, mail) : elle sert aussi à changer de téléphone.</p>
-  <div class="actions"><button class="btn dark" data-act="saveBk">Envoyer une sauvegarde</button>
-  <label class="btn ghost" for="bkf">Restaurer depuis un fichier</label><input type="file" id="bkf" accept=".json,application/json,text/plain" hidden>
+/* ---------- chantiers ---------- */
+function openChantier(id,quiet){const c=R.chantiers.find(x=>x.id===id);if(!c)return;c.arch=false;R.cur=id;bind();F=newF();selDay=null;stockSeg='sacs';tab='forages';sub=null;
+  if(!quiet){save();render();scrollTo(0,0);toast('Chantier ouvert : '+c.nom)}}
+function createChantier(nom,from){const c=blankChantier((nom||'').trim().slice(0,80)||'Chantier '+(R.chantiers.length+1));if(from)c.set={...from.set};R.chantiers.push(c);openChantier(c.id,true);return c}
+function sheetNewC(){draft={kind:'newC',nom:'',copy:true};drawNewC()}
+function drawNewC(){const d=draft;open(`<h2>Nouveau chantier</h2><p class="sub">Un nouveau dossier, vide, avec ses propres forages, stocks et réglages. Les autres chantiers ne sont pas touchés.</p>
+  <div class="fld"><div class="lbl">Nom du chantier</div><input type="text" data-in="nom" data-go="[data-act=saveNewC]" value="${esc(d.nom)}" placeholder="ex. Falaise RD 12" maxlength="80" ${NI}></div>
+  ${S?`<div class="fld"><button class="chip tog" data-act="copyT" aria-pressed="${d.copy}"><i>${d.copy?'✓':''}</i><span>Reprendre les réglages coulis et eau de « ${esc(S.nom)} »</span></button></div>`:''}
+  <div class="actions"><button class="btn hv" data-act="saveNewC">Créer et ouvrir</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
+const cOf=id=>R.chantiers.find(c=>c.id===id);
+function sheetChA(id){const c=cOf(id);if(!c)return;draft={kind:'chA',id,nom:c.nom};drawChA()}
+function drawChA(){const d=draft,c=cOf(d.id),s=cSum(c),cur=c.id===R.cur;
+  open(`<h2>${esc(c.nom)}</h2><p class="sub">${s.txt} · ${plur(c.series.length,'série')} d’éprouvettes · dernière activité ${dFR(c.maj)}${c.arch?' · archivé':''}</p>
+  ${cur||c.arch?'':`<div class="actions" style="margin:0 0 10px"><button class="btn hv" data-act="chOpen">Ouvrir ce chantier</button></div>`}
+  <div class="fld"><div class="lbl">Renommer</div><input type="text" data-in="nom" data-go="[data-act=chRen]" value="${esc(d.nom)}" maxlength="80" ${NI}>
+    <button class="btn ghost sm" data-act="chRen" style="margin-top:10px" ${d.nom.trim()&&d.nom.trim()!==c.nom?'':'disabled'}>Enregistrer le nom</button></div>
+  <div class="actions">${c.arch?`<button class="btn hv" data-act="chUnarch">Désarchiver et ouvrir</button>`:`<button class="btn ghost" data-act="chArch">Archiver (chantier terminé)</button>`}
+  <button class="btn ghost" data-act="chBk">Envoyer une sauvegarde de ce chantier</button>
+  <button class="btn danger" data-act="chDelAsk">Supprimer ce chantier…</button></div>
+  <p class="formula">Archiver range le chantier sans rien effacer : il reste consultable et se désarchive d’un appui.</p>`)}
+function drawChDel(){const c=cOf(draft.id),s=cSum(c);
+  open(`<h2>Supprimer « ${esc(c.nom)} » ?</h2><p class="sub">Tout le dossier sera effacé de ce téléphone :</p>
+  <div class="alert bad"><b>${plur(s.n,'forage')} dont ${plur(s.i,'injecté')}</b>${plur(c.series.length,'série')} d’éprouvettes, ${plur(c.livraisons.length,'livraison')} de sacs, ${plur(c.eauLiv.length,'remplissage')} d’eau et les réglages de ce chantier. Les autres chantiers ne sont pas touchés.</div>
+  <div class="actions"><button class="btn ghost" data-act="close">Non, garder le chantier</button>
+  <button class="btn ghost" data-act="chBk">Envoyer d’abord une sauvegarde</button>
+  <button class="btn ghost" data-act="chArch">Plutôt archiver</button>
+  <button class="btn danger" data-act="chDel">Oui, supprimer définitivement</button></div>`)}
+function drawPren(){const d=draft,old=R.presets[d.k][d.i],n=d.k==='prefixes'?0:R.chantiers.reduce((a,c)=>a+c.forages.filter(f=>f[d.k==='zones'?'zone':'type']===old).length,0);
+  open(`<h2>Renommer « ${esc(old)} »</h2><p class="sub">${d.k==='prefixes'?'Les forages déjà créés gardent leur nom.':n?plur(n,'forage utilise','forages utilisent')+' ce nom : '+(n>1?'ils seront mis':'il sera mis')+' à jour.':'Aucun forage n’utilise ce nom pour l’instant.'}</p>
+  <div class="fld"><input type="text" data-in="val" data-go="[data-act=savePren]" value="${esc(d.val)}" maxlength="${d.k==='prefixes'?12:40}" ${NI}></div>
+  <div class="actions"><button class="btn hv" data-act="savePren" ${d.val.trim()?'':'disabled'}>Enregistrer</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
+
+/* ---------- filtre ---------- */
+function sheetFlt(){draft={kind:'flt'};drawFlt()}
+function drawFlt(){
+  const zs=[...new Set(S.forages.map(f=>f.zone||''))],ts=[...new Set(S.forages.map(f=>f.type||''))],n=shown().length;
+  const cnt=fn=>S.forages.filter(fn).length;
+  const ch=(attr,v,l,on,c)=>`<button class="chip sm" data-${attr}="${esc(v)}" aria-pressed="${on}">${esc(l)} <small style="opacity:.7">${c}</small></button>`;
+  open(`<h2>Filtrer les forages</h2><p class="sub">Touche une ou plusieurs puces. La liste derrière se met à jour tout de suite.</p>
+  <div class="fld"><div class="lbl">Statut</div><div class="chips">${Object.keys(ST_L).map(s=>ch('fs',s,ST_L[s],F.st.includes(s),cnt(f=>fSt(f,s)))).join('')}</div></div>
+  ${zs.length>1||zs[0]?`<div class="fld"><div class="lbl">Zone</div><div class="chips">${zs.map(z=>ch('fz',z,z||'Sans zone',F.zones.includes(z),cnt(f=>(f.zone||'')===z))).join('')}</div></div>`:''}
+  ${ts.length>1||ts[0]?`<div class="fld"><div class="lbl">Type de forage</div><div class="chips">${ts.map(t=>ch('ft',t,t||'Sans type',F.types.includes(t),cnt(f=>(f.type||'')===t))).join('')}</div></div>`:''}
+  <div class="fld"><div class="lbl">Grouper la liste par</div><div class="chips">${Object.keys(GRP_L).map(g=>`<button class="chip sm" data-fg="${g}" aria-pressed="${F.grp===g}">${GRP_L[g]}</button>`).join('')}</div></div>
+  <div class="actions"><button class="btn hv" data-act="close">${fActive()?'Voir '+plur(n,'forage'):'Voir tous les forages ('+n+')'}</button>
+  <button class="btn ghost" data-act="fReset" ${fCrit()?'':'disabled'}>✕ Réinitialiser le filtre</button></div>`)}
+/* export : si un filtre est actif, on demande « vue filtrée » ou « tout » */
+function exportAsk(fmt){if(!S.forages.length){toast('Aucun forage à exporter');return}
+  if(!fActive())return fmt==='pdf'?pdf():csv();
+  draft={kind:'exp',fmt};const n=shown().length;
+  open(`<h2>${fmt==='pdf'?'Rapport PDF':'Tableau Excel (CSV)'}</h2><p class="sub">Un filtre est actif : ${esc(fLabel())}.</p>
+  <div class="actions"><button class="btn hv" data-act="expAll">Tout le chantier (${plur(S.forages.length,'forage')})</button>
+  <button class="btn dark" data-act="expFlt" ${n?'':'disabled'}>Seulement la vue filtrée (${plur(n,'forage')})</button><button class="btn ghost" data-act="close">Annuler</button></div>`)}
+
+/* ---------- sauvegarde / restauration ---------- */
+function sheetBackup(){draft={kind:'bk'};const n=R.chantiers.length;open(`<h2>Sauvegarde</h2><p class="sub">Les données sont uniquement dans ce téléphone. Envoie-toi une sauvegarde de temps en temps (WhatsApp, mail) : elle sert aussi à changer de téléphone.</p>
+  <div class="actions">${S?`<button class="btn dark" data-act="bkOne">Sauvegarder ce chantier</button>`:''}
+  <button class="btn ${S?'ghost':'dark'}" data-act="bkAll" ${n?'':'disabled'}>Sauvegarder tout (${plur(n,'chantier')})</button>
+  <label class="btn ghost" for="bkf">Restaurer depuis un fichier</label>
   <button class="btn ghost" data-act="close">Fermer</button></div>
-  <p class="formula">Restaurer remplace toutes les données actuelles par celles du fichier.</p>
-  <details><summary>Effacer toutes les données</summary><button class="btn danger" data-act="wipe">Tout effacer sur ce téléphone</button></details>
-  <p class="formula" style="text-align:center">Toto version ${VER}</p>`)}
+  <p class="formula">Restaurer ajoute les chantiers du fichier à côté des tiens : rien n’est écrasé sans te le demander.</p>`)}
+const bkFile=(o,name)=>{R.lastBk=today();save();render();shareFile(new Blob([JSON.stringify(o)],{type:'application/json'}),name,'Sauvegarde Toto')};
+const slug=s=>String(s).normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'chantier';
+const bkOne=c=>bkFile({toto:VER,type:'chantier',date:today(),chantier:c,presets:R.presets},'Toto-'+slug(c.nom)+'-'+today()+'.json');
+const bkAll=()=>bkFile({toto:VER,type:'tout',date:today(),...R},'Toto-sauvegarde-complete-'+today()+'.json');
+/* lit un fichier : sauvegarde complète v3, un chantier v3, ou une sauvegarde v1/v2 (un seul chantier) */
+function readBackup(o){
+  if(!o||typeof o!=='object')return null;
+  if(Array.isArray(o.chantiers)){const r=normRoot(o);return r&&r.chantiers.length?{full:true,chantiers:r.chantiers,presets:r.presets,root:r}:null}
+  if(o.type==='chantier'&&o.chantier){const c=normChantier(o.chantier);return c?{full:false,chantiers:[c],presets:o.presets?normPresets(o.presets,false):null}:null}
+  if(Array.isArray(o.forages)){const c=normChantier({...o,id:null},'Chantier restauré');return c?{full:false,chantiers:[c],presets:null}:null}
+  return null}
+let P=null;
+function drawRest(){const same=P.chantiers.filter(c=>cOf(c.id));
+  open(`<h2>Restaurer</h2><p class="sub">Le fichier contient ${plur(P.chantiers.length,'chantier')} :</p>
+  <div class="lines">${P.chantiers.map(c=>`<div class="row"><span><b>${esc(c.nom)}</b>${cOf(c.id)?' <span class="pill p-warn">déjà dans ce téléphone</span>':''}</span><b class="num">${cSum(c).i}/${plur(cSum(c).n,'forage')}</b></div>`).join('')}</div>
+  <div class="actions"><button class="btn hv" data-act="restAdd">Ajouter à mes chantiers (rien n’est écrasé)</button>
+  ${!P.full&&same.length?`<button class="btn ghost" data-act="restRep">Remplacer « ${esc(cOf(same[0].id).nom)} » par la version du fichier</button>`:''}
+  ${P.full&&R.chantiers.length?`<button class="btn danger" data-act="restAll">Tout remplacer par le contenu du fichier</button>`:''}
+  <button class="btn ghost" data-act="close">Annuler</button></div>
+  <p class="formula">« Ajouter » garde tous tes chantiers actuels${same.length?' ; un chantier déjà présent est ajouté en double avec la mention « (restauré) »':''}.</p>`)}
+const mergePresets=p=>{if(!p)return;for(const k of ['zones','types','prefixes'])for(const v of p[k]||[])addPreset(k,v)};
+function restAdd(){const names=new Set(R.chantiers.map(c=>c.nom)),ids=new Set(R.chantiers.map(c=>c.id));
+  for(const c of P.chantiers){while(ids.has(c.id))c.id=uid();ids.add(c.id);
+    if(names.has(c.nom)){let n=c.nom+' (restauré)',k=2;while(names.has(n))n=c.nom+' (restauré '+(k++)+')';c.nom=n}
+    names.add(c.nom);R.chantiers.push(c)}
+  mergePresets(P.presets);
+  if(!S){const c=P.chantiers.find(c=>!c.arch);if(c)openChantier(c.id,true)}
+}
+$('#bkf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{P=readBackup(JSON.parse(await f.text()));if(!P)throw 0;draft={kind:'rest'};drawRest()}catch(_){toast('Fichier de sauvegarde invalide')}
+  e.target.value=''});
+function drawWipe(){const n=R.chantiers.length;open(`<h2>Tout effacer ?</h2><p class="sub">Efface de ce téléphone les ${plur(n,'chantier')} avec tous leurs forages, éprouvettes et stocks, ainsi que tes listes. L’app repart de zéro.</p>
+  <div class="alert bad"><b>Action définitive</b>Sans sauvegarde envoyée avant, rien ne pourra être récupéré.</div>
+  <div class="actions"><button class="btn hv" data-act="close">Non, ne rien effacer</button>
+  <button class="btn ghost" data-act="bkAll" ${n?'':'disabled'}>Envoyer d’abord une sauvegarde complète</button>
+  <button class="btn danger" data-act="wipe">Oui, tout effacer</button></div>`)}
 
 /* fichier prêt mais partage refusé par iOS (geste utilisateur expiré) : un 2e bouton relance le partage dans un vrai appui */
 let ready=null;
 function sheetReady(){draft={kind:'ready'};open(`<h2>Fichier prêt</h2><p class="sub">${esc(ready.name)}</p>
   <div class="actions"><button class="btn hv" data-act="shareNow">Envoyer (WhatsApp, mail…)</button><button class="btn ghost" data-act="dlNow">Enregistrer dans le téléphone</button><button class="btn ghost" data-act="close">Fermer</button></div>`)}
 
+/* ---------- aide « ? » et prise en main ---------- */
+let popOpen=false,tutoI=-1;
+function popShow(html){$('#popc').innerHTML=html;$('#pop').classList.add('on');popOpen=true;document.body.classList.add('lock');$('#popc').scrollTop=0}
+function popHide(){$('#pop').classList.remove('on');popOpen=false;if(!isOpen)document.body.classList.remove('lock');
+  if(tutoI>=0){tutoI=-1;if(!R.tuto){R.tuto=true;save()}}
+  if(pendingReload&&!isOpen)location.reload()}
+function helpData(k,id){
+  const st=S.set,I=stockInfo(),E=eauInfo(I),D=I.D,ff=forfait(st);
+  const ex0={nom:'Exemple',df:76,prof:3,db:25,inj:null};
+  const f=id&&byId(id)?(isOpen&&draft.kind==='inj'&&draft.id===id?{...byId(id),df:draft.df,prof:draft.prof,db:draft.db}:byId(id)):(S.forages.find(x=>x.inj)||S.forages[0]||ex0);
+  const d=D.find(x=>x.date===selDay)||D[0],vt=vTheo(f),v=vInj(f);
+  const REG='Plus > Réglages du chantier';
+  switch(k){
+  case 'vtheo':return ['Volume théorique','C’est le volume du trou, moins la place prise par la barre. Le coulis doit au minimum remplir ce volume.',
+    'V = π/4 × (Ø forage² − Ø barre²) × profondeur',
+    `${esc(f.nom)} : π/4 × (${nfx(f.df/1000,3)}² − ${nfx((f.db||0)/1000,3)}²) × ${nfx(f.prof)} m = ${nfx(vt/1000,4)} m³ = <strong>${nf(vt)} L</strong>`,
+    'Diamètres et profondeur : saisis à la création du forage, modifiables dans sa fiche (« Modifier le forage »). Le calcul ne compte ni les fissures du rocher ni le surforage : le réel est normalement au-dessus.'];
+  case 'ratio':return ['Réel / théorique','Compare ce qui a été injecté au volume du trou.',
+    'Réel / théorique = (1re injection + compléments) ÷ volume théorique',
+    (f.inj?`${esc(f.nom)} : ${nf(v)} L ÷ ${nf(vt)} L = ${nf(v/vt*100,0)} %. `:'')+(I.tTd>0?`Chantier : ${nf(I.tR)} L ÷ ${nf(I.tTd)} L = ${nf(I.tR/I.tTd*100,0)} % sur ${plur(I.nDone,'forage injecté','forages injectés')}.`:'Aucun forage injecté pour l’instant.'),
+    `Sous 100 % : rouge, remplissage peut-être incomplet. Au-dessus de ${nf(OVER*100,0)} % : orange, forte surconsommation (fuite dans une fracture ?). Ce seuil de ${nf(OVER*100,0)} % est un repère de l’app, pas une norme : suivre les consignes du marché.`];
+  case 'sacs':return ['Sacs consommés','Nombre de sacs correspondant au coulis injecté dans la journée.',
+    'Sacs théoriques = coulis injecté ÷ coulis obtenu par sac',
+    d?`${dFR(d.date)} : ${nf(d.vol)} L ÷ ${nfx(st.rendSac)} L = ${nf(d.sacsT)} sacs.${d.reel!=null?` Tu as saisi ${nfx(d.reel,1)} sacs réels : c’est ce chiffre qui est retenu.`:''}`:`Par exemple 100 L ÷ ${nfx(st.rendSac)} L = ${nf(100/st.rendSac)} sacs.`,
+    `Coulis obtenu par sac (${nfx(st.rendSac)} L) : ${REG}, à reprendre de la fiche technique du produit. Les sacs réels saisis dans Journée remplacent le théorique dans le stock.`];
+  case 'surconso':return ['Surconsommation moyenne','Rapport moyen entre ce qui part réellement dans le rocher et le volume des trous. Sert à prévoir la suite.',
+    'Surconsommation = total réel injecté ÷ total théorique des forages injectés',
+    I.mesure?`${nf(I.tR)} L ÷ ${nf(I.tTd)} L = × ${nf(I.rMoy,2)}`:'Rien n’est encore injecté : l’app prend × 1,20.',
+    'Mesurée sur les forages déjà injectés de ce chantier. Avant la première injection, × 1,2 est une simple hypothèse de départ.'];
+  case 'reco':return ['Sacs pour finir et commande','Prévision du besoin en sacs et de la date limite pour recommander.',
+    'Sacs pour finir = coulis théorique restant × surconsommation ÷ coulis par sac<br>À commander = sacs pour finir − stock<br>Rupture = aujourd’hui + stock ÷ moyenne par jour<br>Commander avant = rupture − délai',
+    `${nf(I.restT)} L × ${nf(I.rMoy,2)} ÷ ${nfx(st.rendSac)} L = ${nf(I.besoin)} sacs pour finir. Stock : ${nf(I.reste,1)} sacs → à commander : ${I.manque}.`+(I.moy>0?` Moyenne : ${nf(I.moy)} sacs par jour d’injection${I.rupture?` → rupture le ${dFR(I.rupture)}, commander avant le ${dFR(I.commande)}`:''}.`:''),
+    `Moyenne calculée sur les 5 dernières journées d’injection. Dates comptées en jours ouvrés (lundi à vendredi, jours fériés non pris en compte). Délai de livraison (${st.delai} j) : ${REG}.`];
+  case 'eauJ':return ['Eau d’un jour d’injection','L’eau ne sert pas qu’au gâchage : il faut aussi nettoyer la machine chaque jour et mettre les flexibles en eau avant d’injecter.',
+    'Eau du jour = sacs × eau par sac + nettoyage + mise en eau des flexibles + divers',
+    d?`${dFR(d.date)} : ${nf(d.sacs)} sacs × ${nfx(st.eauSac)} L + ${nfx(st.eauNet)} + ${nfx(st.eauManche)} + ${nfx(st.eauDivers)} = ${nf(d.eauT,0)} L.${d.eauR!=null?` Tu as relevé ${nf(d.eauR,0)} L : c’est ce chiffre qui est retenu.`:''}`:`Par exemple 5 sacs × ${nfx(st.eauSac)} L + ${nfx(st.eauNet)} + ${nfx(st.eauManche)} + ${nfx(st.eauDivers)} = ${nf(5*st.eauSac+ff,0)} L.`,
+    `Eau par sac : fiche technique du coulis. Les forfaits (${REG}) sont des <u>hypothèses de départ à ajuster</u> : environ 200 L pour un rinçage complet d’un malaxeur-pompe de 180 à 250 L de cuve, environ 30 L pour mettre en eau 40 m de flexible Ø 25 mm. Note l’eau réellement consommée dans Journée pendant quelques jours, puis corrige les forfaits.`];
+  case 'eauAuto':return ['Autonomie d’eau','Combien de jours d’injection l’eau restante permet de tenir, et quand faire remplir la cuve.',
+    'Autonomie = eau en stock ÷ consommation moyenne par jour d’injection<br>Cuve vide = aujourd’hui + autonomie<br>Remplir avant = cuve vide − délai de remplissage',
+    !E.suivi?'Ajoute un premier remplissage d’eau pour que l’app suive le stock.':E.moy>0?`${nf(Math.max(0,E.reste),0)} L ÷ ${nf(E.moy,0)} L par jour = ${nf(E.auton,1)} jours d’injection${E.rupture?` → cuve vide le ${dFR(E.rupture)}, remplir avant le ${dFR(E.remplir)}`:''}.`:`Stock : ${nf(E.reste,0)} L. L’autonomie s’affichera après la première journée d’injection.`,
+    `Eau en stock = remplissages saisis − eau des journées d’injection. Moyenne sur les 5 dernières journées. Jours ouvrés (lundi à vendredi). Délai de remplissage (${st.eauDelai} j) : ${REG}.`];
+  case 'eauFinir':return ['Eau pour finir le chantier','Eau de gâchage du coulis restant, plus les forfaits journaliers des jours d’injection qu’il reste à faire.',
+    'Eau pour finir = sacs pour finir × eau par sac + forfait par jour × jours restants<br>Jours restants = sacs pour finir ÷ moyenne de sacs par jour',
+    `${nf(I.besoin)} sacs × ${nfx(st.eauSac)} L = ${nf(E.gach,0)} L de gâchage`+(E.jRest?` ; ${nf(I.besoin)} ÷ ${nf(I.moy)} sacs/jour ≈ ${plur(E.jRest,'jour')} × ${nf(ff,0)} L = ${nf(ff*E.jRest,0)} L de forfaits. Total ≈ ${nf(E.finir,0)} L.`:E.jRest===0?'. Tous les forages sont injectés.':'. Le nombre de jours restants sera estimé après la première journée d’injection : seul le gâchage est compté pour l’instant.')+(E.suivi?` Stock : ${nf(E.reste,0)} L → à prévoir en plus : ${nf(E.manque,0)} L.`:''),
+    `Forfait par jour = nettoyage ${nfx(st.eauNet)} L + flexibles ${nfx(st.eauManche)} L + divers ${nfx(st.eauDivers)} L (${REG}, valeurs à ajuster). Les sacs pour finir tiennent compte de la surconsommation moyenne.`];
+  case 'ec':return ['Rapport eau / ciment (E/C)','Le dosage en eau du coulis : plus il est élevé, plus le coulis est liquide et moins il est résistant.',
+    'E/C = litres d’eau par sac ÷ kilos par sac',
+    `${nfx(st.eauSac)} L ÷ ${nfx(st.sacKg)} kg = ${nf(ec(st),2)}`,
+    `Eau et poids du sac : ${REG}. Repère : E/C de ${nf(EC_MAX,2)} au maximum pour un coulis de scellement de clou (CCTG fascicule 68) ; l’app prévient au-dessus. Pour un coulis prêt à l’emploi, c’est le rapport eau / poudre : suivre la fiche technique.`];
+  case 'dens':return ['Densité théorique du coulis','La densité que doit avoir le coulis s’il est dosé comme réglé. À comparer à la mesure à la balance.',
+    'Densité = (kilos par sac + litres d’eau par sac) ÷ litres de coulis obtenus',
+    `(${nfx(st.sacKg)} + ${nfx(st.eauSac)}) ÷ ${nfx(st.rendSac)} = ${nf(densTheo(st),2)}`,
+    `Les trois valeurs viennent de ${REG} (fiche technique). Dans Journée, l’app signale un écart de 0,03 ou plus entre la densité mesurée et cette valeur : trop d’eau ou pas assez.`];
+  case 'ep':{const s=S.series.slice().sort((a,b)=>b.first-a.first)[0];return ['Échéances des éprouvettes','Dates auxquelles écraser les éprouvettes au laboratoire.',
+    'J7 = date de prélèvement + 7 jours<br>J28 = date de prélèvement + 28 jours',
+    s?`${epSpan(s.first,s.first+s.n-1,' → ')} prélevées le ${dFR(s.date)} : J7 le ${dFR(addDays(s.date,7))}, J28 le ${dFR(addDays(s.date,28))}.`:`Prélèvement aujourd’hui : J7 le ${dFR(addDays(today(),7))}, J28 le ${dFR(addDays(today(),28))}.`,
+    'Jours calendaires. La pastille rouge sur l’onglet compte les échéances arrivées et non écrasées. Repère CCTG fascicule 68 : un lot de 3 éprouvettes pour écrasement à 7 et 28 jours, tous les 7 jours de travaux, sauf autre règle du marché.']}
+  case 'glob':return ['Commun ou par chantier ?','','Par chantier : forages, journées, éprouvettes, stocks, réglages<br>Commun : listes, affichage',
+    `Chantier ouvert : « ${esc(S.nom)} ». ${plur(R.chantiers.length,'chantier')} dans ce téléphone.`,
+    'Chaque chantier a ses forages, ses journées (sacs réels, eau relevée, contrôles), ses éprouvettes et leur numérotation, ses livraisons de sacs, ses remplissages d’eau et ses réglages coulis / eau (un produit différent par chantier est possible). Les listes (zones, types, préfixes), l’affichage clair / sombre et la date de dernière sauvegarde sont communs. Le filtre des forages n’est pas enregistré : il repart à zéro quand on change de chantier.'];
+  }
+  return null;
+}
+function openHelp(k,id){if(!S)return;const h=helpData(k,id);if(!h)return;tutoI=-1;
+  popShow(`<h3>${h[0]}</h3>${h[1]?`<p>${h[1]}</p>`:''}<div class="fx">${h[2]}</div><div class="ex"><b>Avec les valeurs du chantier</b>${h[3]}</div><div class="or"><b>D’où viennent les réglages</b>${h[4]}</div><button class="btn hv" data-act="hclose">Compris</button>`)}
+const TUTO=[
+  ['ch','Un chantier = un dossier','Chaque chantier a ses forages, ses journées, ses éprouvettes, ses stocks et ses réglages. Son nom est affiché tout en haut : un appui dessus pour changer de chantier, en créer un, le renommer ou l’archiver.'],
+  ['for','Créer et injecter les forages','Crée les forages en série : préfixe, zone et type se choisissent d’un appui. Ensuite, touche un forage, saisis le volume, valide. Une erreur ? Le bouton « Annuler » apparaît en bas pendant quelques secondes.'],
+  ['flt','Retrouver ses forages','« Filtrer » n’affiche que certaines zones, certains types, ou seulement les forages à injecter ou en alerte. « Grouper par » range la liste par zone ou par type. Tes listes de noms se règlent dans Plus > Listes.'],
+  ['eau','Sacs, eau, éprouvettes','Stock suit les sacs et l’eau, et dit quand recommander ou faire remplir la cuve. Journée sert à corriger les sacs et l’eau réellement consommés. Éprouvettes rappelle les écrasements à 7 et 28 jours.'],
+  ['aide','Comprendre et envoyer','Un petit « ? » à côté d’un chiffre explique le calcul avec les valeurs du chantier. Le bouton PDF en haut envoie le rapport. Pense à la sauvegarde de temps en temps : Plus > Sauvegarde.']];
+function drawTuto(){const [ico,t,p]=TUTO[tutoI],last=tutoI===TUTO.length-1;
+  popShow(`<div class="tico">${svg(ico)}</div><h3>${t}</h3><p>${p}</p>${tutoI===0&&migre?`<div class="or"><b>Mise à jour 3.0</b>Tes données d’avant sont devenues le chantier « ${esc(R.chantiers[0]?R.chantiers[0].nom:'')} ». Rien n’a été perdu.</div>`:''}
+  <div class="tdots">${TUTO.map((_,i)=>`<i class="${i===tutoI?'on':''}"></i>`).join('')}</div>
+  <div class="actions" style="margin-top:0"><button class="btn hv" data-act="tnext">${last?'C’est parti':'Suivant'}</button>
+  <div class="row2">${tutoI?`<button class="btn ghost sm" data-act="tprev">Précédent</button>`:'<span></span>'}${last?'<span></span>':`<button class="btn ghost sm" data-act="tskip">Passer</button>`}</div></div>`)}
+function openTuto(){tutoI=0;drawTuto()}
+document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-help]');if(!q)return;e.stopPropagation();e.preventDefault();openHelp(q.dataset.help,q.dataset.hid)},true);
+$('#pop').addEventListener('click',e=>{if(e.target===$('#pop')){if(tutoI<0)popHide();return}
+  const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
+  if(a==='hclose'||a==='tskip')popHide();
+  if(a==='tnext'){if(tutoI<TUTO.length-1){tutoI++;drawTuto()}else popHide()}
+  if(a==='tprev'&&tutoI>0){tutoI--;drawTuto()}});
+
 /* ---------- événements ---------- */
-const redraw=()=>({addF:drawAddF,inj:drawF,re:drawRe,serie:drawS,liv:drawL,set:drawSet}[draft.kind]||(()=>{}))();
+const redraw=()=>({addF:drawAddF,inj:drawF,re:drawRe,serie:drawS,liv:drawL,eau:drawE,set:drawSet,newC:drawNewC,chA:drawChA,pren:drawPren,flt:drawFlt}[draft.kind]||(()=>{}))();
 /* bornes : [min, max, décimales] */
-const LIM={from:[1,99999,0],to:[1,99999,0],n:[1,30,0],sacs:[1,9999,0],delai:[0,60,0],prof:[0.1,100,2],vol:[0,99999,1],sacKg:[1,2000,1],eauSac:[0.1,1000,2],rendSac:[0.1,2000,2],df:[20,400,0],db:[0,300,0],mpa7:[0,200,1],mpa28:[0,200,1]};
+const LIM={from:[1,99999,0],to:[1,99999,0],n:[1,30,0],sacs:[1,9999,0],delai:[0,60,0],prof:[0.1,100,2],vol:[0,99999,1],sacKg:[1,2000,1],eauSac:[0.1,1000,2],rendSac:[0.1,2000,2],df:[20,400,0],db:[0,300,0],mpa7:[0,200,1],mpa28:[0,200,1],
+  l:[1,100000,0],eauNet:[0,5000,0],eauManche:[0,2000,0],eauDivers:[0,5000,0],cuve:[0,100000,0],eauDelai:[0,30,0]};
 const clamp=(k,v)=>{const [a,b,d]=LIM[k],p=10**d;return Math.min(b,Math.max(a,Math.round(v*p)/p))};
 function confirm2(b,txt){if(b.dataset.c)return true;b.dataset.c=1;const t0=b.textContent;b.textContent=txt;clearTimeout(b._t);b._t=setTimeout(()=>{if(b.dataset.c&&b.isConnected){delete b.dataset.c;b.textContent=t0}},4000);return false}
 function setIn(el,final){const k=el.dataset.in;if(!k)return false;const v=el.value;
@@ -1059,36 +1560,46 @@ function setIn(el,final){const k=el.dataset.in;if(!k)return false;const v=el.val
   return true}
 $('#sc').addEventListener('input',e=>{if(e.target.type!=='date'&&setIn(e.target,false))redraw()});
 $('#sc').addEventListener('change',e=>{if(setIn(e.target,true))redraw()});
-$('#sc').addEventListener('change',async e=>{if(e.target.id!=='bkf')return;const f=e.target.files[0];if(!f)return;
-  try{const o=normalize(JSON.parse(await f.text()));if(!o)throw 0;S=o;applyTheme();selDay=null;done('Données restaurées')}catch(_){toast('Fichier de sauvegarde invalide')}});
-/* sélection du contenu au toucher (on retape par-dessus) + Entrée/OK ferme le clavier */
+/* sélection du contenu au toucher (on retape par-dessus) + Entrée/OK ferme le clavier (et valide quand le champ a un bouton associé) */
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input[inputmode]'))setTimeout(()=>{try{t.select()}catch(_){}},0)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('input:not([type=file])'))e.target.blur();if(e.key==='Escape'&&isOpen)close()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('input:not([type=file])')){const go=e.target.dataset.go;e.target.blur();if(go){const b=document.querySelector(go);if(b&&!b.disabled)b.click()}}
+  if(e.key==='Escape'){if(popOpen)popHide();else if(isOpen)close()}});
+/* tout changement passe par commit() : enregistre, redessine, et propose « Annuler » (retour à l'état d'avant) */
+function commit(msg,undo=true){const before=curRaw;if(S)S.maj=today();save();render();toast(msg,undo&&before!==curRaw?before:null)}
+function done(msg,undo=true){close();commit(msg,undo)}
+$('#toastU').onclick=()=>{const raw=undoRaw;if(!raw)return;
+  try{const o=normRoot(JSON.parse(raw));if(!o)throw 0;R=o;bind();applyTheme();selDay=null;if(!S&&tab!=='plus'){tab='plus';sub='chantiers'}if(isOpen)close();save();render();toast('Annulé')}catch(e){toast('Annulation impossible')}};
+const afterLeave=()=>{bind();F=newF();selDay=null;tab='plus';sub='chantiers'};   // le chantier ouvert vient d'être archivé ou supprimé
 
 $('#sc').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   const ae=document.activeElement;if(ae&&ae!==b&&ae.matches&&ae.matches('input'))ae.blur();   // valide la saisie en cours et range le clavier
-  const d=draft;
-  if(b.dataset.k){const k=b.dataset.k;d[k]=k==='date'?b.dataset.v:+b.dataset.v;return redraw()}
-  if(b.dataset.th){d.theme=b.dataset.th;return redraw()}
-  if(b.dataset.st){const k=b.dataset.st,s=num(b.dataset.d),a=Math.abs(s),cur=num(d[k]);
-    let v=a>=5?(s>0?Math.floor(cur/a+1e-9)*a+a:Math.ceil(cur/a-1e-9)*a-a):cur+s;      // pas de 5 : on retombe sur 5, 10, 15…
+  const d=draft,ds=b.dataset;
+  if(ds.k){const k=ds.k;d[k]=k==='date'?ds.v:+ds.v;return redraw()}
+  if(ds.pk){d[ds.pk]=ds.v;return redraw()}
+  if(ds.addp){const k=ds.addp,v=String(d[ds.from]??'').trim();d[ds.from]=v;if(addPreset(k,v,k==='prefixes'?12:40)){save();toast('« '+v+' » ajouté aux listes')}return redraw()}
+  if(ds.st){const k=ds.st,s=num(ds.d),a=Math.abs(s),cur=num(d[k]);
+    let v=a>=5?(s>0?Math.floor(cur/a+1e-9)*a+a:Math.ceil(cur/a-1e-9)*a-a):cur+s;      // pas de 5 ou plus : on retombe sur des valeurs rondes
     d[k]=clamp(k,v);if(k==='from'&&d.to<d.from)d.to=d.from;return redraw()}
-  if(b.dataset.add){d.vol=clamp('vol',num(d.vol)+num(b.dataset.add));return redraw()}
-  if(b.dataset.sel){d.sel.has(b.dataset.sel)?d.sel.delete(b.dataset.sel):d.sel.add(b.dataset.sel);return redraw()}
-  if(b.dataset.delre!=null){if(!confirm2(b,'Supprimer ?'))return;const f=byId(d.id);f.inj.re.splice(+b.dataset.delre,1);if(!f.inj.re.length)delete f.inj.re;save();render();return redraw()}
-  const a=b.dataset.act;
+  if(ds.add){d.vol=clamp('vol',num(d.vol)+num(ds.add));return redraw()}
+  if(ds.sel){d.sel.has(ds.sel)?d.sel.delete(ds.sel):d.sel.add(ds.sel);return redraw()}
+  if(ds.delre!=null){const f=byId(d.id);f.inj.re.splice(+ds.delre,1);if(!f.inj.re.length)delete f.inj.re;commit('Complément supprimé');return redraw()}
+  for(const [at,key] of [['fs','st'],['fz','zones'],['ft','types']])if(ds[at]!=null){const L=F[key],i=L.indexOf(ds[at]);i<0?L.push(ds[at]):L.splice(i,1);F.on=true;render();return redraw()}
+  if(ds.fg){F.grp=ds.fg;render();return redraw()}
+  const a=ds.act;
   if(a==='close')close();
   if(a==='theo'){d.vol=r1(vTheo(d));redraw()}
   if(a==='res'){d.res=!d.res;redraw()}
-  if(a==='saveF'){const {neu}=addFNames(d);for(const nom of neu)S.forages.push({id:uid(),nom,zone:d.zone.trim(),df:d.df,prof:d.prof,db:d.db,inj:null});S.demo=false;done(plur(neu.length,'forage créé','forages créés'))}
+  if(a==='copyT'){d.copy=!d.copy;redraw()}
+  if(a==='saveF'){const {neu}=addFNames(d);for(const nom of neu)S.forages.push({id:uid(),nom,zone:String(d.zone??'').trim(),type:String(d.type??'').trim(),df:d.df,prof:d.prof,db:d.db,inj:null});done(plur(neu.length,'forage créé','forages créés'))}
   if(a==='saveInj'||a==='saveEdit'){const f=byId(d.id),nom=(d.nom||'').trim()||f.nom;
     if(S.forages.some(x=>x!==f&&x.nom===nom)){toast('Le nom '+nom+' existe déjà');return}
-    Object.assign(f,{df:d.df,prof:d.prof,db:d.db,nom,zone:(d.zone||'').trim()});
+    Object.assign(f,{df:d.df,prof:d.prof,db:d.db,nom,zone:String(d.zone??'').trim(),type:String(d.type??'').trim()});
     if(a==='saveEdit')return done(f.nom+' enregistré');
     const inj={date:isISO(d.date)?d.date:today(),vol:clamp('vol',num(d.vol))};if(d.res)inj.res=true;if(f.inj&&f.inj.re)inj.re=f.inj.re;f.inj=inj;
     done(`${f.nom} injecté · ${nf(vInj(f))} L`)}
-  if(a==='unInj'){if(!confirm2(b,'Appuie encore : le volume saisi sera effacé'))return;byId(d.id).inj=null;done('Remis à injecter')}
+  if(a==='unInj'){byId(d.id).inj=null;done('Remis à injecter')}
   if(a==='addRe')sheetRe(d.id);
   if(a==='backF')sheetF(d.id);
   if(a==='saveRe'){if(!(d.vol>0))return;const f=byId(d.id);(f.inj.re??=[]).push({date:isISO(d.date)?d.date:today(),vol:clamp('vol',d.vol)});done(`${f.nom} · complément + ${nf(d.vol)} L`)}
@@ -1104,47 +1615,98 @@ $('#sc').addEventListener('click',e=>{
     else{S.series.push({id:uid(),date:dte,lot:(d.lot||'').trim(),n:d.n,first:S.epNext,forages:ids});S.epNext+=d.n;done(plur(d.n,'éprouvette créée','éprouvettes créées'))}}
   if(a==='delS'){if(!confirm2(b,'Appuie encore pour supprimer la série'))return;S.series=S.series.filter(s=>s.id!==d.id);done('Série supprimée')}
   if(a==='saveL'){S.livraisons.push({id:uid(),date:isISO(d.date)?d.date:today(),sacs:d.sacs});done('+'+plur(d.sacs,'sac'))}
-  if(a==='saveSet'){S.chantier=(d.chantier||'').trim();S.theme=d.theme;S.set={produit:(d.produit||'').trim()||SET0.produit,sacKg:d.sacKg,eauSac:d.eauSac,rendSac:d.rendSac,delai:d.delai};applyTheme();done('Réglages enregistrés')}
-  if(a==='saveBk'){S.lastBk=today();save();render();shareFile(new Blob([JSON.stringify(S)],{type:'application/json'}),'Toto-sauvegarde-'+today()+'.json','Sauvegarde Toto')}
-  if(a==='wipe'){if(!confirm2(b,'Appuie encore pour tout effacer'))return;const th=S.theme;S=blank();S.theme=th;selDay=null;done('Toutes les données ont été effacées')}
+  if(a==='saveE'){S.eauLiv.push({id:uid(),date:isISO(d.date)?d.date:today(),l:clamp('l',d.l)});stockSeg='eau';done('+'+nf(d.l,0)+' L d’eau')}
+  if(a==='saveSet'){S.nom=(d.nom||'').trim().slice(0,80)||S.nom;S.set={produit:(d.produit||'').trim()||SET0.produit,sacKg:d.sacKg,eauSac:d.eauSac,rendSac:d.rendSac,delai:d.delai,eauNet:d.eauNet,eauManche:d.eauManche,eauDivers:d.eauDivers,cuve:d.cuve,eauDelai:d.eauDelai};done('Réglages enregistrés')}
+  /* chantiers */
+  if(a==='saveNewC'){const c=createChantier(d.nom,d.copy?S:null);done('Chantier créé : '+c.nom);scrollTo(0,0)}
+  if(a==='chOpen'){close();openChantier(d.id)}
+  if(a==='chRen'){const n=d.nom.trim().slice(0,80);if(!n)return;cOf(d.id).nom=n;done('Chantier renommé')}
+  if(a==='chArch'){const c=cOf(d.id);c.arch=true;if(R.cur===c.id)afterLeave();done('« '+c.nom+' » archivé')}
+  if(a==='chUnarch'){const c=cOf(d.id);close();openChantier(c.id,true);commit('« '+c.nom+' » désarchivé et ouvert')}
+  if(a==='chBk')bkOne(cOf(d.id));
+  if(a==='chDelAsk'){draft={kind:'chDel',id:d.id};drawChDel()}
+  if(a==='chDel'){const c=cOf(d.id),was=R.cur===c.id;R.chantiers=R.chantiers.filter(x=>x!==c);if(was)afterLeave();done('« '+c.nom+' » supprimé')}
+  if(a==='savePren'){const nv=d.val.trim(),L=R.presets[d.k],old=L[d.i];if(!nv)return;
+    if(L.some((x,i)=>x===nv&&i!==d.i)){toast('« '+nv+' » existe déjà dans la liste');return}
+    L[d.i]=nv;let n=0;if(d.k!=='prefixes'){const key=d.k==='zones'?'zone':'type';for(const c of R.chantiers)for(const f of c.forages)if(f[key]===old){f[key]=nv;n++}
+      const fl=d.k==='zones'?F.zones:F.types,i=fl.indexOf(old);if(i>=0)fl[i]=nv}
+    done('Renommé'+(n?' · '+plur(n,'forage mis','forages mis')+' à jour':''))}
+  /* filtre et exports */
+  if(a==='fReset'){F={...newF(),grp:F.grp};render();redraw()}
+  if(a==='expAll'||a==='expFlt'){const only=a==='expFlt'?shown():null,fmt=d.fmt;close();fmt==='pdf'?pdf(only):csv(only)}
+  /* sauvegardes */
+  if(a==='bkOne'&&S)bkOne(S);
+  if(a==='bkAll')bkAll();
+  if(a==='restAdd'){restAdd();const n=P.chantiers.length;P=null;done(plur(n,'chantier ajouté','chantiers ajoutés'))}
+  if(a==='restRep'){const c=P.chantiers.find(c=>cOf(c.id)),i=R.chantiers.findIndex(x=>x.id===c.id);c.arch=R.chantiers[i].arch;R.chantiers[i]=c;mergePresets(P.presets);bind();selDay=null;P=null;done('« '+c.nom+' » remplacé')}
+  if(a==='restAll'){if(!confirm2(b,'Appuie encore : tes chantiers actuels seront remplacés'))return;const r=P.root;r.theme=R.theme;r.tuto=true;r.lastBk=R.lastBk;R=r;
+    if(!R.cur){const c=R.chantiers.find(c=>!c.arch);if(c)R.cur=c.id}bind();F=newF();selDay=null;tab=S?'forages':'plus';sub=null;P=null;done('Sauvegarde restaurée')}
+  if(a==='wipe'){if(!confirm2(b,'Appuie encore pour tout effacer'))return;const th=R.theme;R=blankRoot();R.theme=th;R.tuto=true;bind();F=newF();selDay=null;tab='forages';sub=null;
+    try{for(const k of [KEY_V2,KEY_V2+'-avant-v2',KEY_V2+'-avant-v3',KEY+'-illisible'])localStorage.removeItem(k)}catch(_){}
+    done('Toutes les données ont été effacées')}
   if(a==='shareNow'&&ready){const r=ready;navigator.share({files:[r.file],title:r.title}).then(close,err=>{if(!err||err.name!=='AbortError')toast('Partage impossible : utilise « Enregistrer »')})}
   if(a==='dlNow'&&ready){download(ready.blob,ready.name);close()}
 });
-function done(msg){save();close();render();toast(msg)}
 
 $('#view').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(!b||b.disabled)return;
   const ae=document.activeElement;if(ae&&ae!==b&&ae.matches&&ae.matches('input'))ae.blur();
-  if(b.dataset.f)return sheetF(b.dataset.f);
-  if(b.dataset.day){selDay=b.dataset.day;return render()}
-  if(b.dataset.sr){const d=days().find(x=>x.date===selDay);if(!d)return;const s=+b.dataset.sr,cur=S.sacsReels[selDay];
-    S.sacsReels[selDay]=cur==null?Math.max(0,Math.ceil(d.sacsT-1e-9)+(s<0?-1:0)):Math.max(0,r1(cur+s));save();return render()}
-  if(b.dataset.ech){const s=S.series.find(x=>x.id===b.dataset.ech),k='j'+b.dataset.j;if(!s)return;
-    if(s[k]&&s[k].ok){if(s[k].mpa){toast('Résultat saisi : passe par « Modifier » pour l’enlever');return}delete s[k];toast('J'+b.dataset.j+' remis « à écraser »')}
-    else{s[k]={ok:true};toast('J'+b.dataset.j+' écrasé ✓ — résultat dans « Modifier »')}
-    save();return render()}
-  if(b.dataset.eds)return sheetS(b.dataset.eds);
-  if(b.dataset.dell){if(!confirm2(b,'Supprimer ?'))return;S.livraisons=S.livraisons.filter(l=>l.id!==b.dataset.dell);save();return render()}
-  const a=b.dataset.act;
-  if(a==='clear'){if(!confirm2(b,'Appuie encore pour tout effacer'))return;const th=S.theme;S=blank();S.theme=th;selDay=null;save();tab='forages';render();toast('App vide, prête à l’emploi')}
-  if(a==='addF')sheetAddF();if(a==='addS')sheetS();if(a==='addL')sheetL();if(a==='set')sheetSet();if(a==='backup')sheetBackup();
-  if(a==='csv')csv();
-  if(a==='pdf')pdf();
-  if(a==='demo'){S=sample();save();render();toast('Exemple chargé')}
+  const ds=b.dataset;
+  if(ds.f)return sheetF(ds.f);
+  if(ds.day){selDay=ds.day;return render()}
+  if(ds.seg){stockSeg=ds.seg;return render()}
+  if(ds.th){R.theme=ds.th;applyTheme();save();return render()}
+  if(ds.openc){const c=cOf(ds.openc);if(!c)return;if(c.arch)return sheetChA(c.id);return openChantier(c.id)}
+  if(ds.chact)return sheetChA(ds.chact);
+  if(ds.sr){const d=days().find(x=>x.date===selDay);if(!d)return;const s=+ds.sr,cur=S.sacsReels[selDay];
+    S.sacsReels[selDay]=cur==null?Math.max(0,Math.ceil(d.sacsT-1e-9)+(s<0?-1:0)):Math.max(0,r1(cur+s));S.maj=today();save();return render()}
+  if(ds.er){const d=days().find(x=>x.date===selDay);if(!d)return;const s=+ds.er,cur=S.eauReel[selDay];
+    S.eauReel[selDay]=Math.min(99999,Math.max(0,cur==null?Math.round(d.eauT/10)*10+(s<0?s:0):cur+s));S.maj=today();save();return render()}
+  if(ds.ech){const s=S.series.find(x=>x.id===ds.ech),k='j'+ds.j;if(!s)return;
+    if(s[k]&&s[k].ok){if(s[k].mpa){toast('Résultat saisi : passe par « Modifier » pour l’enlever');return}delete s[k];S.maj=today();save();render();return toast('J'+ds.j+' remis « à écraser »')}
+    s[k]={ok:true};return commit('J'+ds.j+' écrasé ✓ — résultat dans « Modifier »')}
+  if(ds.eds)return sheetS(ds.eds);
+  if(ds.dell){S.livraisons=S.livraisons.filter(l=>l.id!==ds.dell);return commit('Livraison supprimée')}
+  if(ds.dele){S.eauLiv=S.eauLiv.filter(l=>l.id!==ds.dele);return commit('Remplissage supprimé')}
+  /* listes */
+  if(ds.padd){const k=ds.padd,inp=$('#pnew-'+k),v=inp.value.trim();if(!v){inp.focus();return}
+    if(!addPreset(k,v,k==='prefixes'?12:40))return toast('« '+v+' » est déjà dans la liste');inp.value='';return commit('Ajouté : '+v)}
+  if(ds.pmv){const L=R.presets[ds.pmv],i=+ds.i,j=i+(+ds.d);if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];save();return render()}
+  if(ds.pdel){const L=R.presets[ds.pdel],v=L[+ds.i];L.splice(+ds.i,1);return commit('Supprimé de la liste : '+v)}
+  if(ds.pren){draft={kind:'pren',k:ds.pren,i:+ds.i,val:R.presets[ds.pren][+ds.i]};return drawPren()}
+  const a=ds.act;
+  if(a==='wCreate'){const inp=$('#wNom');createChantier(inp.value);inp.value='';save();render();scrollTo(0,0);if(!R.tuto)openTuto();return}
+  if(a==='back'){sub=null;render();return scrollTo(0,0)}
+  if(a==='goCh'||a==='goLi'||a==='goAide'||a==='goApp'){sub={goCh:'chantiers',goLi:'listes',goAide:'aide',goApp:'app'}[a];render();return scrollTo(0,0)}
+  if(a==='newC')sheetNewC();
+  if(a==='tuto')openTuto();
+  if(a==='wipeAsk'){draft={kind:'wipe'};drawWipe()}
+  if(a==='flt')sheetFlt();
+  if(a==='fGrp'){F.grp=F.grp==='zone'?'type':F.grp==='type'?'none':'zone';render()}
+  if(a==='fOff'){F.on=false;render()}
+  if(a==='fOn'){F.on=true;render()}
+  if(a==='fReset'){F={...newF(),grp:F.grp};render();toast('Filtre réinitialisé : tous les forages sont affichés')}
+  if(a==='fAlerts'){F={...newF(),grp:F.grp,st:['alert']};render();scrollTo(0,0)}
+  if(a==='addF')sheetAddF();if(a==='addS')sheetS();if(a==='addL')sheetL();if(a==='addE')sheetE();if(a==='set')sheetSet();if(a==='backup')sheetBackup();
+  if(a==='csv')exportAsk('csv');
+  if(a==='pdf')exportAsk('pdf');
 });
-$('#view').addEventListener('change',e=>{const t=e.target,v=t.value.trim();
-  if(t.id==='sr'){if(v==='')delete S.sacsReels[selDay];else S.sacsReels[selDay]=Math.min(9999,Math.max(0,r1(num(v))));save();render()}
+$('#view').addEventListener('change',e=>{const t=e.target,v=t.value.trim();if(!S)return;
+  if(t.id==='sr'){if(v==='')delete S.sacsReels[selDay];else S.sacsReels[selDay]=Math.min(9999,Math.max(0,r1(num(v))));S.maj=today();save();render()}
+  if(t.id==='er'){if(v==='')delete S.eauReel[selDay];else S.eauReel[selDay]=Math.min(99999,Math.max(0,Math.round(num(v))));S.maj=today();save();render()}
   if(t.id==='cd'||t.id==='cm'){const c=S.ctrl[selDay]??={};
     if(t.id==='cd'){let n=num(v);if(n>=100&&n<=250)n/=100;else if(n>=10&&n<=25)n/=10;        // « 183 » tapé avec des gants = 1,83
       if(v===''||n<=0)delete c.dens;else if(n<1||n>2.5){toast('Densité attendue entre 1,00 et 2,50');t.value=c.dens?nf(c.dens,2):''}else c.dens=r2(n)}
     else{const n=num(v);if(v===''||n<=0)delete c.marsh;else c.marsh=Math.min(999,r1(n))}
-    if(c.dens==null&&c.marsh==null)delete S.ctrl[selDay];save();render()}
+    if(c.dens==null&&c.marsh==null)delete S.ctrl[selDay];S.maj=today();save();render()}
 });
-$('#pdfTop').onclick=()=>pdf();
+$('#pdfTop').onclick=()=>exportAsk('pdf');
+$('#chBtn').onclick=()=>{tab='plus';sub='chantiers';render();scrollTo(0,0)};
 $('#fab').onclick=()=>tab==='ep'?sheetS():sheetAddF();
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input'))ae.blur();tab=b.dataset.tab;render();scrollTo(0,0)};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!isOpen)render()});   // retour dans l'app le lendemain : dates et échéances à jour
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input'))ae.blur();tab=b.dataset.tab;sub=null;render();scrollTo(0,0)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!isOpen&&!popOpen)render()});   // retour dans l'app le lendemain : dates et échéances à jour
 applyTheme();render();
+if(S&&!R.tuto)openTuto();     // proposée une fois (après la mise à jour 3.0 ou après la création du premier chantier) ; « Passer » la ferme
 
 /* ---------- exports ---------- */
 function download(blob,name){
@@ -1160,61 +1722,90 @@ async function shareFile(blob,name,title){
   try{await navigator.share({files:[file],title});if(isOpen&&draft.kind==='bk')close()}
   catch(e){if(e&&e.name==='AbortError')return;ready={blob,file,name,title};sheetReady()}
 }
-function csv(){
-  if(!S.forages.length){toast('Aucun forage à exporter');return}
+/* only = liste de forages (vue filtrée) ou rien (tout le chantier) */
+function csv(only){
+  const L=only||S.forages;
+  if(!L.length){toast('Aucun forage à exporter');return}
   const eps=epByForage('-');
   const cell=c=>{let s=String(c??'');if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(,\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};   // pas de formule Excel cachée dans un nom
-  const rows=[['Forage','Zone','Ø forage mm','Profondeur m','Ø barre mm','Volume théo L','Date injection','Volume 1re injection L','Compléments L','Dates compléments','Volume total L','Réel/théo %','Coulis ressorti en tête','Éprouvettes']]
-    .concat(S.forages.map(f=>{const re=f.inj&&f.inj.re||[];return [f.nom,f.zone||'',nplain(f.df,0),nplain(f.prof,2),f.db?nplain(f.db,0):'',nplain(vTheo(f)),f.inj?dFR(f.inj.date):'',f.inj?nplain(f.inj.vol):'',re.length?nplain(re.reduce((a,p)=>a+p.vol,0)):'',re.map(p=>dFR(p.date)).join(' '),f.inj?nplain(vInj(f)):'',f.inj&&vTheo(f)>0?nplain(ratio(f)*100,0):'',f.inj?(f.inj.res?'oui':''):'',(eps[f.id]||[]).join(' ')]}));
-  shareFile(new Blob(['﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv'}),'Toto-tableau-'+today()+'.csv','Tableau injection');
+  const rows=[['Chantier',S.nom,'Export du '+dFR(today()),only?'Vue filtrée : '+fLabel()+' ('+L.length+' sur '+plur(S.forages.length,'forage')+')':'Tous les forages'],[],
+    ['Forage','Zone','Type','Ø forage mm','Profondeur m','Ø barre mm','Volume théo L','Date injection','Volume 1re injection L','Compléments L','Dates compléments','Volume total L','Réel/théo %','Coulis ressorti en tête','Éprouvettes']]
+    .concat(L.map(f=>{const re=f.inj&&f.inj.re||[];return [f.nom,f.zone||'',f.type||'',nplain(f.df,0),nplain(f.prof,2),f.db?nplain(f.db,0):'',nplain(vTheo(f)),f.inj?dFR(f.inj.date):'',f.inj?nplain(f.inj.vol):'',re.length?nplain(re.reduce((a,p)=>a+p.vol,0)):'',re.map(p=>dFR(p.date)).join(' '),f.inj?nplain(vInj(f)):'',f.inj&&vTheo(f)>0?nplain(ratio(f)*100,0):'',f.inj?(f.inj.res?'oui':''):'',(eps[f.id]||[]).join(' ')]}));
+  if(!only){
+    const I=stockInfo(),E=eauInfo(I),st=S.set;
+    if(I.D.length){rows.push([],['Journées'],['Date','Forages','Coulis injecté L','Sacs théoriques','Sacs réels saisis','Eau de gâchage L','Forfaits eau L','Eau théorique L','Eau relevée L','Eau retenue L','Densité','Marsh s']);
+      I.D.slice().reverse().forEach(d=>rows.push([dFR(d.date),d.items.map(x=>x.f.nom+(x.re?' (compl.)':'')).join(', '),nplain(d.vol),nplain(d.sacsT),d.reel!=null?nplain(d.reel):'',nplain(d.eau,0),nplain(E.ff,0),nplain(d.eauT,0),d.eauR!=null?nplain(d.eauR,0):'',nplain(d.eauJ,0),d.ctrl.dens?nplain(d.ctrl.dens,2):'',d.ctrl.marsh?nplain(d.ctrl.marsh):'']))}
+    rows.push([],['Stock de sacs'],['Sacs reçus',nplain(I.recu,0)],['Sacs consommés',nplain(I.conso)],['Sacs en stock',nplain(I.reste)],['Moyenne sacs par jour d’injection',nplain(I.moy)],['Sacs pour finir (estimation)',nplain(Math.ceil(I.besoin-1e-9),0)],['Sacs à commander',nplain(I.manque,0)],['Recommander avant le',I.manque>0&&I.commande?dFR(I.commande):''],
+      [],['Stock d’eau'],['Eau reçue L',nplain(E.recu,0)],['Eau consommée L',nplain(E.conso,0)],['Eau en stock L',E.suivi?nplain(E.reste,0):'non suivi'],['Moyenne eau par jour d’injection L',nplain(E.moy,0)],['Autonomie (jours d’injection)',E.suivi&&E.auton!=null?nplain(E.auton):''],
+      ['Forfait nettoyage L/jour',nplain(st.eauNet,0)],['Forfait mise en eau des flexibles L/jour',nplain(st.eauManche,0)],['Forfait divers L/jour',nplain(st.eauDivers,0)],['Jours d’injection restants (estimation)',E.jRest==null?'':String(E.jRest)],
+      ['Eau de gâchage pour finir L',nplain(E.gach,0)],['Eau pour finir, forfaits compris L',nplain(E.finir,0)],['Eau à prévoir en plus L',E.suivi?nplain(E.manque,0):''],['Remplir avant le',E.manque>0&&E.remplir?dFR(E.remplir):'']);
+  }
+  shareFile(new Blob(['﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv'}),'Toto-'+slug(S.nom)+(only?'-filtre':'')+'-'+today()+'.csv','Tableau injection');
 }
 /* Texte sûr pour les polices PDF standard (WinAnsi) : tout caractère hors Latin-1 est remplacé. */
 const PT={'→':'->','←':'<-','≈':'env. ','≤':'<=','≥':'>=','−':'-','–':'-','—':'-','‑':'-','’':"'",'‘':"'",'“':'"','”':'"','«':'"','»':'"','…':'...','œ':'oe','Œ':'OE','€':'EUR','✓':'OK','✕':'x','•':'-','π':'pi',' ':' ',' ':' ',' ':' ',' ':' '};
 const pt=s=>String(s??'').replace(/[^\x20-\x7e\xa1-\xff\n]/g,c=>PT[c]??(c==='\t'?' ':'?')).replace(/ {2,}/g,' ');
-function pdf(){
-  if(!S.forages.length){toast('Aucun forage à exporter');return}
+function pdf(only){
+  const L=only||S.forages;
+  if(!L.length){toast('Aucun forage à exporter');return}
   let blob;
   try{
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
-  const I=stockInfo(),st=S.set,done=S.forages.filter(f=>f.inj);
-  const OR=[255,90,31],INK=[17,17,17];
+  const I=stockInfo(),E=eauInfo(I),st=S.set,done=L.filter(f=>f.inj);
+  const OR=PDFT.accent,INK=PDFT.ink;
   const tx=(s,x,y,o)=>doc.text(pt(s),x,y,o);
   doc.setFillColor(...OR);doc.rect(0,0,210,4,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...INK);tx('Toto - Suivi injection de coulis',14,18);
   doc.setFontSize(11);doc.setFont('helvetica','normal');doc.setTextColor(90);
-  tx(doc.splitTextToSize(pt((S.chantier||'Chantier')+'  |  '+st.produit+'  |  Rapport du '+dFR(today())),182)[0],14,25);
-  const box=(x,label,val)=>{doc.setFillColor(242,241,238);doc.roundedRect(x,30,43,20,2,2,'F');doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(15);tx(val,x+4,40);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);tx(label,x+4,46)};
-  box(14,'forages injectés',done.length+' / '+S.forages.length);box(60,'coulis injecté',nf(I.tR)+' L');
-  box(106,'réel / théorique',I.tTd>0?nf(I.tR/I.tTd*100,0)+' %':'-');box(152,'sacs en stock',nf(I.reste,0));
+  tx(doc.splitTextToSize(pt(S.nom+'  |  '+st.produit+'  |  Rapport du '+dFR(today())),182)[0],14,25);
+  let y0=30;
+  if(only){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...OR);const l=doc.splitTextToSize(pt('VUE FILTRÉE : '+fLabel()+' - '+L.length+' sur '+plur(S.forages.length,'forage')+' du chantier'),182).slice(0,2);tx(l.join('\n'),14,31);y0=30+l.length*5}
+  const tR=done.reduce((a,f)=>a+vInj(f),0),tTd=done.reduce((a,f)=>a+vTheo(f),0);
+  const boxes=[['forages injectés',done.length+' / '+L.length],['coulis injecté',nf(tR)+' L'],['réel / théorique',tTd>0?nf(tR/tTd*100,0)+' %':'-']];
+  if(!only)boxes.push(['sacs en stock',nf(I.reste,0)],['eau en stock',E.suivi?nf(E.reste,0)+' L':'non suivie']);
+  boxes.forEach(([label,val],i)=>{const x=14+i*36.9;doc.setFillColor(...PDFT.box);doc.roundedRect(x,y0,34.4,20,2,2,'F');doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(13);tx(val,x+3,y0+10);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);tx(label,x+3,y0+16)});
   const eps=epByForage('-');
   const T=(title,y,head,body,opt={})=>{doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);tx(title,14,y);
-    doc.autoTable({startY:y+2,head:[head.map(pt)],body:body.map(r=>r.map(pt)),theme:'grid',styles:{fontSize:8.5,cellPadding:1.6,lineColor:[220,218,212],lineWidth:.2,overflow:'linebreak'},
-      headStyles:{fillColor:INK,textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[247,246,243]},margin:{left:14,right:14,bottom:16},rowPageBreak:'avoid',...opt});
+    doc.autoTable({startY:y+2,head:[head.map(pt)],body:body.map(r=>r.map(pt)),theme:'grid',styles:{fontSize:8.5,cellPadding:1.6,lineColor:PDFT.line,lineWidth:.2,overflow:'linebreak'},
+      headStyles:{fillColor:INK,textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:PDFT.alt},margin:{left:14,right:14,bottom:16},rowPageBreak:'avoid',...opt});
     return doc.lastAutoTable.finalY+9};
   const nextY=y=>{if(y>250){doc.addPage();return 18}return y};
-  let y=60;
-  const fl=S.forages.map(f=>etat(vInj(f),vTheo(f)));
-  y=T('Forages',y,['Forage','Zone','Ø forage','Prof.','Ø barre','V. théo','Date','V. réel','dont compl.','Réel/théo','Tête','Éprouvettes'],
-    S.forages.map(f=>{const re=f.inj&&f.inj.re||[];return [f.nom,f.zone||'',nfx(f.df)+' mm',nfx(f.prof)+' m',f.db?nfx(f.db)+' mm':'-',nf(vTheo(f))+' L',f.inj?dFR(f.inj.date):'à injecter',f.inj?nf(vInj(f))+' L':'',re.length?nf(re.reduce((a,p)=>a+p.vol,0))+' L':'',f.inj&&vTheo(f)>0?nf(ratio(f)*100,0)+' %':'',f.inj?(f.inj.res?'oui':'-'):'',(eps[f.id]||[]).join(' ')]}),
-    {styles:{fontSize:8,cellPadding:1.5,lineColor:[220,218,212],lineWidth:.2,overflow:'linebreak'},columnStyles:Object.fromEntries([2,3,4,5,6,7,8,9,10].map(i=>[i,{cellWidth:'wrap'}])),didParseCell:d=>{if(d.section==='body'&&d.column.index===9&&S.forages[d.row.index].inj){const e=fl[d.row.index];if(e!=='ok'){d.cell.styles.textColor=e==='under'?[185,28,18]:[154,74,6];d.cell.styles.fontStyle='bold'}}}});
-  if(I.D.length){y=nextY(y);y=T('Journées',y,['Date','Forages','Coulis injecté','Sacs','Eau de gâchage','Densité','Marsh'],
-    I.D.slice().reverse().map(d=>[dFR(d.date),d.items.map(x=>x.f.nom+(x.re?' (compl.)':'')).join(', '),nf(d.vol)+' L',d.reel!=null?nfx(d.reel,1)+' (réels)':nf(d.sacsT)+' (théo)',nf(d.eau,0)+' L',d.ctrl.dens?nf(d.ctrl.dens,2):'-',d.ctrl.marsh?nfx(d.ctrl.marsh,1)+' s':'-']))}
-  const E=epList();
-  if(E.length){const ec1=(s,j)=>{const e=ech(s,j);return dFR(e.date)+(e.ok?(e.mpa?' : '+nfx(e.mpa,1)+' MPa':' : écrasée'):'')};
-    y=nextY(y);y=T('Éprouvettes',y,['Numéros','Prélèvement','Ciment / lot','Forages','Écrasement J7','Écrasement J28'],E.map(({s,first,last})=>[first===last?epCode(first):epCode(first)+' à '+epCode(last),dFR(s.date),s.lot||'-',rangeTxt(s.forages)||'-',ec1(s,7),ec1(s,28)]))}
+  let y=y0+30;
+  const fl=L.map(f=>etat(vInj(f),vTheo(f)));
+  y=T('Forages',y,['Forage','Zone / type','Ø forage','Prof.','Ø barre','V. théo','Date','V. réel','dont compl.','Réel/théo','Tête','Éprouvettes'],
+    L.map(f=>{const re=f.inj&&f.inj.re||[];return [f.nom,[f.zone,f.type].filter(Boolean).join('\n'),nfx(f.df)+' mm',nfx(f.prof)+' m',f.db?nfx(f.db)+' mm':'-',nf(vTheo(f))+' L',f.inj?dFR(f.inj.date):'à injecter',f.inj?nf(vInj(f))+' L':'',re.length?nf(re.reduce((a,p)=>a+p.vol,0))+' L':'',f.inj&&vTheo(f)>0?nf(ratio(f)*100,0)+' %':'',f.inj?(f.inj.res?'oui':'-'):'',(eps[f.id]||[]).join(' ')]}),
+    {styles:{fontSize:8,cellPadding:1.5,lineColor:PDFT.line,lineWidth:.2,overflow:'linebreak'},columnStyles:Object.fromEntries([2,3,4,5,6,7,8,9,10].map(i=>[i,{cellWidth:'wrap'}])),didParseCell:d=>{if(d.section==='body'&&d.column.index===9&&L[d.row.index].inj){const e=fl[d.row.index];if(e!=='ok'){d.cell.styles.textColor=e==='under'?PDFT.bad:PDFT.warn;d.cell.styles.fontStyle='bold'}}}});
+  const D=only?days(L):I.D;
+  if(D.length){y=nextY(y);y=only
+    ?T('Journées (forages de la vue filtrée)',y,['Date','Forages','Coulis injecté'],D.slice().reverse().map(d=>[dFR(d.date),d.items.map(x=>x.f.nom+(x.re?' (compl.)':'')).join(', '),nf(d.vol)+' L']))
+    :T('Journées',y,['Date','Forages','Coulis injecté','Sacs','Eau de gâchage','Eau du jour','Densité','Marsh'],
+      D.slice().reverse().map(d=>[dFR(d.date),d.items.map(x=>x.f.nom+(x.re?' (compl.)':'')).join(', '),nf(d.vol)+' L',d.reel!=null?nfx(d.reel,1)+' (réels)':nf(d.sacsT)+' (théo)',nf(d.eau,0)+' L',nf(d.eauJ,0)+' L '+(d.eauR!=null?'(relevé)':'(théo)'),d.ctrl.dens?nf(d.ctrl.dens,2):'-',d.ctrl.marsh?nfx(d.ctrl.marsh,1)+' s':'-']),{columnStyles:Object.fromEntries([0,2,3,4,5,6,7].map(i=>[i,{cellWidth:'wrap'}]))})}
+  const ids=new Set(L.map(f=>f.id)),Ep=epList().filter(({s})=>!only||s.forages.some(x=>ids.has(x)));
+  if(Ep.length){const ec1=(s,j)=>{const e=ech(s,j);return dFR(e.date)+(e.ok?(e.mpa?' : '+nfx(e.mpa,1)+' MPa':' : écrasée'):'')};
+    y=nextY(y);y=T('Éprouvettes',y,['Numéros','Prélèvement','Ciment / lot','Forages','Écrasement J7','Écrasement J28'],Ep.map(({s,first,last})=>[first===last?epCode(first):epCode(first)+' à '+epCode(last),dFR(s.date),s.lot||'-',rangeTxt(s.forages)||'-',ec1(s,7),ec1(s,28)]))}
+  if(!only){
   y=nextY(y);
-  y=T('Stock et approvisionnement',y,['Élément','Valeur'],[
+  y=T('Stock de sacs et approvisionnement',y,['Élément','Valeur'],[
     ['Sacs reçus / consommés / en stock',nf(I.recu,0)+' / '+nf(I.conso,1)+' / '+nf(I.reste,0)],
-    ['Consommation moyenne',nf(I.moy)+' sacs par jour d\'injection'],
+    ['Consommation moyenne',nf(I.moy)+' sacs par jour d\'injection'+(I.auton!=null?' - autonomie env. '+nf(I.auton,1)+' jours d\'injection':'')],
     ['Coulis théorique restant',nf(I.restT)+' L (surconsommation '+(I.mesure?'moyenne mesurée':'supposée')+' x '+nf(I.rMoy,2)+')'],
-    ['Pour finir le chantier','env. '+Math.ceil(I.besoin-1e-9)+' sacs et '+nf(I.besoin*st.eauSac,0)+' L d\'eau de gâchage'+(I.manque>0?' - à commander : '+I.manque+' sacs':'')],
+    ['Pour finir le chantier','env. '+Math.ceil(I.besoin-1e-9)+' sacs'+(I.manque>0?' - à commander : '+I.manque+' sacs':' - stock suffisant')],
     ['Recommander avant le',I.manque>0&&I.commande?dFR(I.commande)+' (rupture estimée le '+dFR(I.rupture)+', délai '+st.delai+' j ouvrés)':'-'],
     ['Base de calcul','1 sac '+nfx(st.sacKg)+' kg + '+nfx(st.eauSac)+' L d\'eau = '+nfx(st.rendSac)+' L de coulis ; E/C = '+nf(ec(st),2)+' ; densité théorique '+nf(densTheo(st),2)]],{columnStyles:{0:{fontStyle:'bold',cellWidth:62}}});
+  y=nextY(y);
+  y=T('Eau',y,['Élément','Valeur'],[
+    ['Eau reçue / consommée / en stock',E.suivi?nf(E.recu,0)+' L / '+nf(E.conso,0)+' L / '+nf(E.reste,0)+' L'+(st.cuve>0?' (cuve de '+nf(st.cuve,0)+' L)':''):'stock non suivi (aucun remplissage saisi) - consommée : '+nf(E.conso,0)+' L'],
+    ['Consommation moyenne',nf(E.moy,0)+' L par jour d\'injection'+(E.suivi&&E.auton!=null?' - autonomie env. '+nf(E.auton,1)+' jours d\'injection':'')],
+    ['Forfaits par jour d\'injection','nettoyage '+nfx(st.eauNet)+' L + mise en eau des flexibles '+nfx(st.eauManche)+' L + divers '+nfx(st.eauDivers)+' L = '+nf(E.ff,0)+' L (valeurs réglées dans l\'app, à ajuster)'],
+    ['Pour finir le chantier','env. '+nf(E.finir,0)+' L = gâchage '+nf(E.gach,0)+' L + forfaits '+nf(E.ff*(E.jRest||0),0)+' L'+(E.jRest==null?' (jours restants non estimés)':' (env. '+plur(E.jRest,'jour')+' d\'injection)')+(E.suivi?(E.manque>0?' - à prévoir en plus : '+nf(E.manque,0)+' L':' - stock suffisant'):'')],
+    ['Remplir avant le',E.manque>0&&E.remplir?dFR(E.remplir)+' (cuve vide estimée le '+dFR(E.rupture)+', délai '+st.eauDelai+' j ouvrés)':'-'],
+    ['Base de calcul','eau d\'un jour d\'injection = sacs x '+nfx(st.eauSac)+' L + forfaits, ou relevé réel saisi dans Journée']],{columnStyles:{0:{fontStyle:'bold',cellWidth:62}}});
+  }
   const n=doc.getNumberOfPages();
   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(140);tx('V. théo = pi/4 x (Ø forage^2 - Ø barre^2) x profondeur. V. réel = 1re injection + compléments. Tête = coulis ressorti en tête de forage.',14,290);tx('Page '+i+' / '+n,196,290,{align:'right'})}
   blob=doc.output('blob');
-  }catch(e){toast('Erreur pendant la création du PDF');return}
-  shareFile(blob,'Toto-rapport-'+today()+'.pdf','Rapport injection');
+  }catch(e){console.error(e);toast('Erreur pendant la création du PDF');return}
+  shareFile(blob,'Toto-'+slug(S.nom)+(only?'-filtre':'')+'-'+today()+'.pdf','Rapport injection');
 }
 
 /* ---------- hors ligne et mises à jour ----------
@@ -1222,13 +1813,13 @@ function pdf(){
    Quand un nouveau sw.js prend la main, on recharge une fois pour afficher la nouvelle version (jamais pendant une saisie). */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;if(isOpen){pendingReload=true;toast('Mise à jour prête : elle s’installe à la fermeture du panneau')}else location.reload()});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;if(isOpen||popOpen){pendingReload=true;toast('Mise à jour prête : elle s’installe à la fermeture du panneau')}else location.reload()});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     if(!reg)return;const chk=()=>{reg.update().catch(()=>{})};
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});
   }).catch(()=>{});
 }
-window.__toto={get S(){return S},normalize,pt,today,VER};   // pour les tests uniquement
+window.__toto={get R(){return R},get S(){return S},get F(){return F},normRoot,normChantier,pt,today,VER,KEY,KEY_V2};   // pour les tests uniquement
 }
 </script>
 </body>
