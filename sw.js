@@ -5,7 +5,7 @@
      repli sur le cache si pas de réseau ou réseau trop lent (3,5 s).
    - icônes : CACHE D'ABORD (elles ne changent pas).
    - skipWaiting + clients.claim : la nouvelle version prend la main tout de suite. */
-const CACHE = 'toto-v2';
+const CACHE = 'toto-v3';
 const PAGE = 'index.html';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const TIMEOUT = 3500;
